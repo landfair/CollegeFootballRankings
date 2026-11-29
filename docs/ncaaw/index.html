@@ -203,6 +203,12 @@
   .wifp .facts{margin:10px 0 12px}
   .wiflist{display:grid;gap:6px;margin:0 0 14px;font-size:13.5px}
   .wiflist .res.was{text-decoration:line-through;opacity:.5}
+  /* A season graded from flipped results has to be unmistakable: the rest of
+     this table is the real archive, and one row of it is not. */
+  tr.halt td{background:color-mix(in srgb,var(--alt) 10%,transparent)}
+  tr.halt td:first-child{box-shadow:inset 3px 0 var(--alt)}
+  .hwif{font-size:10px;letter-spacing:.04em;color:var(--alt);margin-left:6px;
+    border:1px solid var(--alt);border-radius:3px;padding:0 4px;white-space:nowrap}
   .wiftw{overflow-x:auto}
   .wift tr.me td{background:color-mix(in srgb,var(--alt) 12%,transparent)}
   .wift tr.opp td:first-child{box-shadow:inset 3px 0 var(--alt)}
@@ -1316,7 +1322,8 @@ function drawWhatIf(){
   if(!box||!C) return;
   const games=wifGames(wifState(C.team).keys,C.h), tok=++wifToken;
   if(WIFOBS){ WIFOBS.disconnect(); WIFOBS=null; }
-  if(!games.length){ box.innerHTML=''; if(bar) bar.hidden=true; wifVeil(false); return; }
+  if(!games.length){ box.innerHTML=''; if(bar) bar.hidden=true; wifVeil(false);
+    renderHistory(C.team); return; }
   wifVeil(true);
   const p=box.querySelector('.wifp'); if(p) p.classList.add('busy');
   if(bar){ bar.hidden=false;
@@ -1329,6 +1336,9 @@ function drawWhatIf(){
     box.innerHTML=whatIfHTML(C,hyp,games);
     wire(box);
     if(bar) bar.innerHTML=wifBarHTML(C,hyp,games);
+    /* The season-by-season table grades this season too, so it follows the
+       flips rather than keep reporting a result the page has replaced. */
+    renderHistory(C.team);
     const reset=()=>{
       wifState(C.team).keys.clear();
       $('games').querySelectorAll('button.wif[aria-pressed=true]').forEach(x=>markFlip(x,false));
@@ -3193,7 +3203,7 @@ const histLabel=y=>(histYears().find(o=>o.year===y)||{}).label||String(y);
 
 /* One finished season's standing for one team, using the shared season cache
    the picker already fills, so a year the reader has visited costs nothing. */
-async function histOne(year,team){
+async function histOne(year,team,flips){
   if(!CACHE.has(year)){
     const res=await fetch('season-'+year+'.json',{cache:'no-cache'});
     if(!res.ok) return null;
@@ -3202,8 +3212,20 @@ async function histOne(year,team){
   const c=CACHE.get(year);
   const m=$('smode').value, pl=$('pmode').value;
   const k=m+'|'+pl+'|1';
-  if(!c.eng[k]) c.eng[k]={eng:engine(c.season,{scoring:m,pool:pl}),season:c.season};
-  const {eng,season}=c.eng[k];
+  /* With flips in hand this season is graded from an amended copy and NOT
+     cached: the cache is keyed by scoring and pool alone, and an alternate
+     universe must never be served to a later reader who has not asked for
+     one. Without flips it takes the shared cache as before. */
+  let eng,season;
+  if(flips&&flips.size){
+    season={...c.season,games:c.season.games.map(gm=>
+      flips.has(gm.week+'|'+gm.winner+'|'+gm.loser)
+        ?{...gm,winner:gm.loser,loser:gm.winner}:gm)};
+    eng=engine(season,{scoring:m,pool:pl});
+  }else{
+    if(!c.eng[k]) c.eng[k]={eng:engine(c.season,{scoring:m,pool:pl}),season:c.season};
+    ({eng,season}=c.eng[k]);
+  }
   const h=Math.max(...eng.byWeek.keys());
   if(!Number.isFinite(h)) return null;
   const wm=$('wmode').value;
@@ -3216,7 +3238,8 @@ async function histOne(year,team){
   return {year,team,rank:r.rank,key:r.key,wins:r.wins,losses:r.losses,
           best:Number.isFinite(r.bestWin)?r.bestWin:null,
           worst:r.worst??r.worstLoss??null, worstNR:!!r.worstLossNR,
-          field:rows.length, weeks:h, ap:apR?apR.rank:null};
+          field:rows.length, weeks:h, ap:apR?apR.rank:null,
+          alt:!!(flips&&flips.size)};
 }
 
 /* The week-by-week path for one season, drawn only when asked for. */
@@ -3285,16 +3308,22 @@ function histTable(team,rows,note){
     '<th class="num">AP</th><th class="num">Path</th></tr></thead><tbody>';
   for(const d of [...rows].sort((a,b)=>a.rank-b.rank||b.year-a.year)){
     const spark=HISTSPARK.get(d.year+'|'+d.team);
-    html+=`<tr${d.year===live?' class="hlive"':''}${d.rank===best?' data-best="1"':''}>`+
+    const rcls=[d.year===live?'hlive':'',d.alt?'halt':''].filter(Boolean).join(' ');
+    html+=`<tr${rcls?` class="${rcls}"`:''}${d.rank===best?' data-best="1"':''}>`+
       `<td class="num"><button class="hyr" data-y="${d.year}">${esc(histLabel(d.year))}</button>`+
-        (d.year===live?'<span class="hnow" title="Still being played, so this place can still move.">live</span>':'')+'</td>'+
+        (d.year===live?'<span class="hnow" title="Still being played, so this place can still move.">live</span>':'')+
+        (d.alt?'<span class="hwif" title="Graded with the what-if results flipped, not as the season was actually played.">what if</span>':'')+'</td>'+
       `<td class="num"><b>#${d.rank}</b> <span class="hof">of ${d.field}</span></td>`+
       cell(d.key.toFixed(1))+
       cell(`${d.wins}‑${d.losses}`)+
       cell(d.best==null?null:'#'+d.best)+
       cell(d.worst==null?null:(d.worstNR?'NR':'#'+d.worst))+
       cell(d.ap==null?null:'#'+d.ap)+
-      `<td class="num hspark">${spark||`<button class="hpath" data-y="${d.year}">show</button>`}</td>`+
+      /* No path for a flipped season: the sparkline is cached by year and team
+         alone and walks the real games, so it would contradict the row. */
+      (d.alt
+        ? `<td class="num nr" title="${esc('The week-by-week path is drawn from the season as it was played, so it is not shown for a what-if.')}">\u2014</td>`
+        : `<td class="num hspark">${spark||`<button class="hpath" data-y="${d.year}">show</button>`}</td>`)+
       '</tr>';
   }
   html+='</tbody></table></div>'+
@@ -3323,12 +3352,29 @@ async function renderHistory(team){
   if(years.length<2){ host.innerHTML=''; return; }
   host.innerHTML='<div class="hist"><div class="combohd">this team, season by season '+
     `<span class="nr">— reading ${years.length} seasons…</span></div></div>`;
-  const key=team+'|'+$('smode').value+'|'+$('pmode').value+'|'+$('wmode').value;
+  /* The what-if flips belong to one team in one season, so at most one row
+     of this table can move. That season is re-solved on its own and the rest
+     come from the cache, and the flips are part of the cache key so an
+     alternate row is never served to a reader who has undone it.
+
+     YEAR comes from the season select and is a STRING, while histYears()
+     coerces with +; comparing the two directly is always false, which is how
+     this table went on reporting the real season while the what-if panel
+     beside it showed another one. */
+  const wif = WHATIF.team===team ? WHATIF : null;
+  const flips = wif&&wif.keys.size ? wif.keys : null;
+  const fkey = flips ? [...flips].sort().join('\u0001') : '';
+  const wifYear = wif ? +wif.year : null;
+  const base=team+'|'+$('smode').value+'|'+$('pmode').value+'|'+$('wmode').value;
+  const key=base+'|'+(flips?wifYear+'|'+fkey:'');
   let rows=HIST.get(key);
   if(!rows){
+    const plain=HIST.get(base+'|');
     rows=[];
     for(const y of years){
-      const d=await histOne(y,team);
+      const amend = flips&&y===wifYear ? flips : null;
+      const had = !amend&&plain ? plain.find(r=>r.year===y) : null;
+      const d = had || await histOne(y,team,amend);
       if(mine!==histToken) return;          // reader moved on
       if(d) rows.push(d);
     }
