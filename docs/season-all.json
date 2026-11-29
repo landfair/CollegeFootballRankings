@@ -81,10 +81,10 @@
     "file": "season-2026.json",
     "from": 198,
     "to": 211,
-    "games": 3656
+    "games": 3745
    }
   ],
-  "built": "2026-11-27"
+  "built": "2026-11-29"
  },
  "teams": [
   {
@@ -217097,10 +217097,143 @@
   },
   {
    "week": 211,
+   "home": "Alabama",
+   "away": "Auburn",
+   "homePoints": 23,
+   "awayPoints": 30
+  },
+  {
+   "week": 211,
    "home": "Alabama State",
    "away": "Tuskegee",
    "homePoints": 45,
    "awayPoints": 0
+  },
+  {
+   "week": 211,
+   "home": "Arizona",
+   "away": "Arizona State",
+   "homePoints": 42,
+   "awayPoints": 21
+  },
+  {
+   "week": 211,
+   "home": "Arkansas",
+   "away": "LSU",
+   "homePoints": 10,
+   "awayPoints": 25
+  },
+  {
+   "week": 211,
+   "home": "Arkansas State",
+   "away": "Troy",
+   "homePoints": 21,
+   "awayPoints": 7
+  },
+  {
+   "week": 211,
+   "home": "Austin Peay",
+   "away": "Illinois State",
+   "homePoints": 37,
+   "awayPoints": 30
+  },
+  {
+   "week": 211,
+   "home": "BYU",
+   "away": "Cincinnati",
+   "homePoints": 42,
+   "awayPoints": 10
+  },
+  {
+   "week": 211,
+   "home": "Baldwin Wallace",
+   "away": "Susquehanna",
+   "homePoints": 37,
+   "awayPoints": 35
+  },
+  {
+   "week": 211,
+   "home": "Ball State",
+   "away": "Central Michigan",
+   "homePoints": 10,
+   "awayPoints": 17
+  },
+  {
+   "week": 211,
+   "home": "Bowling Green",
+   "away": "Massachusetts",
+   "homePoints": 13,
+   "awayPoints": 16
+  },
+  {
+   "week": 211,
+   "home": "CSU Pueblo",
+   "away": "Central Washington",
+   "homePoints": 22,
+   "awayPoints": 17
+  },
+  {
+   "week": 211,
+   "home": "California",
+   "away": "Pittsburgh",
+   "homePoints": 41,
+   "awayPoints": 17
+  },
+  {
+   "week": 211,
+   "home": "Calvin",
+   "away": "Hardin Simmons",
+   "homePoints": 33,
+   "awayPoints": 43
+  },
+  {
+   "week": 211,
+   "home": "Charlotte",
+   "away": "Navy",
+   "homePoints": 26,
+   "awayPoints": 28
+  },
+  {
+   "week": 211,
+   "home": "Clemson",
+   "away": "South Carolina",
+   "homePoints": 21,
+   "awayPoints": 17
+  },
+  {
+   "week": 211,
+   "home": "Colorado",
+   "away": "UCF",
+   "homePoints": 47,
+   "awayPoints": 28
+  },
+  {
+   "week": 211,
+   "home": "Colorado State",
+   "away": "Boise State",
+   "homePoints": 28,
+   "awayPoints": 49
+  },
+  {
+   "week": 211,
+   "home": "Concordia (WI)",
+   "away": "Linfield",
+   "homePoints": 7,
+   "awayPoints": 61
+  },
+  {
+   "week": 211,
+   "home": "Delaware",
+   "away": "Jacksonville State",
+   "homePoints": 14,
+   "awayPoints": 28
+  },
+  {
+   "week": 211,
+   "home": "East Carolina",
+   "away": "Florida Atlantic",
+   "homePoints": 16,
+   "awayPoints": 42
   },
   {
    "week": 211,
@@ -217111,10 +217244,94 @@
   },
   {
    "week": 211,
+   "home": "Endicott",
+   "away": "Trinity (CT)",
+   "homePoints": 45,
+   "awayPoints": 24
+  },
+  {
+   "week": 211,
+   "home": "Ferris State",
+   "away": "Findlay",
+   "homePoints": 49,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
+   "home": "Florida International",
+   "away": "Sam Houston",
+   "homePoints": 28,
+   "awayPoints": 16
+  },
+  {
+   "week": 211,
    "home": "Florida State",
    "away": "Florida",
    "homePoints": 10,
    "awayPoints": 26
+  },
+  {
+   "week": 211,
+   "home": "Fresno State",
+   "away": "Oregon State",
+   "homePoints": 10,
+   "awayPoints": 38
+  },
+  {
+   "week": 211,
+   "home": "Georgia",
+   "away": "Georgia Tech",
+   "homePoints": 63,
+   "awayPoints": 0
+  },
+  {
+   "week": 211,
+   "home": "Georgia Southern",
+   "away": "Louisiana Tech",
+   "homePoints": 41,
+   "awayPoints": 3
+  },
+  {
+   "week": 211,
+   "home": "Georgia State",
+   "away": "Louisiana",
+   "homePoints": 38,
+   "awayPoints": 40
+  },
+  {
+   "week": 211,
+   "home": "Hampden Sydney",
+   "away": "Merchant Marine",
+   "homePoints": 21,
+   "awayPoints": 42
+  },
+  {
+   "week": 211,
+   "home": "Harding",
+   "away": "Northwest Missouri State",
+   "homePoints": 42,
+   "awayPoints": 35
+  },
+  {
+   "week": 211,
+   "home": "Hawai'i",
+   "away": "Sacramento State",
+   "homePoints": 16,
+   "awayPoints": 13
+  },
+  {
+   "week": 211,
+   "home": "Houston",
+   "away": "Baylor",
+   "homePoints": 30,
+   "awayPoints": 27
+  },
+  {
+   "week": 211,
+   "home": "Indiana",
+   "away": "Purdue",
+   "homePoints": 41,
+   "awayPoints": 14
   },
   {
    "week": 211,
@@ -217125,10 +217342,108 @@
   },
   {
    "week": 211,
+   "home": "Iowa State",
+   "away": "Kansas State",
+   "homePoints": 38,
+   "awayPoints": 20
+  },
+  {
+   "week": 211,
+   "home": "James Madison",
+   "away": "Coastal Carolina",
+   "homePoints": 66,
+   "awayPoints": 10
+  },
+  {
+   "week": 211,
+   "home": "Kentucky",
+   "away": "Louisville",
+   "homePoints": 24,
+   "awayPoints": 21
+  },
+  {
+   "week": 211,
+   "home": "Kutztown",
+   "away": "East Stroudsburg",
+   "homePoints": 20,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
+   "home": "Lehigh",
+   "away": "UAlbany",
+   "homePoints": 17,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
+   "home": "Mary Hardin Baylor",
+   "away": "Trinity (TX)",
+   "homePoints": 35,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
+   "home": "Maryland",
+   "away": "Penn State",
+   "homePoints": 26,
+   "awayPoints": 27
+  },
+  {
+   "week": 211,
    "home": "Memphis",
    "away": "Temple",
    "homePoints": 31,
    "awayPoints": 35
+  },
+  {
+   "week": 211,
+   "home": "Miami",
+   "away": "Boston College",
+   "homePoints": 45,
+   "awayPoints": 11
+  },
+  {
+   "week": 211,
+   "home": "Michigan Tech",
+   "away": "Grand Valley State",
+   "homePoints": 31,
+   "awayPoints": 28
+  },
+  {
+   "week": 211,
+   "home": "Middle Tennessee",
+   "away": "New Mexico State",
+   "homePoints": 49,
+   "awayPoints": 35
+  },
+  {
+   "week": 211,
+   "home": "Missouri",
+   "away": "Oklahoma",
+   "homePoints": 31,
+   "awayPoints": 34
+  },
+  {
+   "week": 211,
+   "home": "Missouri State",
+   "away": "Liberty",
+   "homePoints": 29,
+   "awayPoints": 52
+  },
+  {
+   "week": 211,
+   "home": "Monmouth",
+   "away": "Harvard",
+   "homePoints": 34,
+   "awayPoints": 41
+  },
+  {
+   "week": 211,
+   "home": "Montana",
+   "away": "Incarnate Word",
+   "homePoints": 48,
+   "awayPoints": 32
   },
   {
    "week": 211,
@@ -217139,10 +217454,80 @@
   },
   {
    "week": 211,
+   "home": "North Carolina",
+   "away": "NC State",
+   "homePoints": 35,
+   "awayPoints": 6
+  },
+  {
+   "week": 211,
+   "home": "North Central College",
+   "away": "DePauw",
+   "homePoints": 13,
+   "awayPoints": 21
+  },
+  {
+   "week": 211,
+   "home": "North Dakota",
+   "away": "Idaho State",
+   "homePoints": 41,
+   "awayPoints": 38
+  },
+  {
+   "week": 211,
+   "home": "North Texas",
+   "away": "UAB",
+   "homePoints": 23,
+   "awayPoints": 8
+  },
+  {
+   "week": 211,
+   "home": "Northern Arizona",
+   "away": "Long Island University",
+   "homePoints": 49,
+   "awayPoints": 16
+  },
+  {
+   "week": 211,
+   "home": "Northern Illinois",
+   "away": "UTEP",
+   "homePoints": 31,
+   "awayPoints": 24
+  },
+  {
+   "week": 211,
+   "home": "Northwestern",
+   "away": "Illinois",
+   "homePoints": 31,
+   "awayPoints": 17
+  },
+  {
+   "week": 211,
    "home": "Ohio",
    "away": "Toledo",
    "homePoints": 31,
    "awayPoints": 34
+  },
+  {
+   "week": 211,
+   "home": "Ohio State",
+   "away": "Michigan",
+   "homePoints": 45,
+   "awayPoints": 0
+  },
+  {
+   "week": 211,
+   "home": "Oklahoma State",
+   "away": "Kansas",
+   "homePoints": 49,
+   "awayPoints": 47
+  },
+  {
+   "week": 211,
+   "home": "Old Dominion",
+   "away": "Southern Miss",
+   "homePoints": 10,
+   "awayPoints": 27
   },
   {
    "week": 211,
@@ -217153,10 +217538,52 @@
   },
   {
    "week": 211,
+   "home": "Oregon",
+   "away": "Washington",
+   "homePoints": 27,
+   "awayPoints": 33
+  },
+  {
+   "week": 211,
+   "home": "Rice",
+   "away": "Army",
+   "homePoints": 17,
+   "awayPoints": 35
+  },
+  {
+   "week": 211,
+   "home": "Rutgers",
+   "away": "Michigan State",
+   "homePoints": 21,
+   "awayPoints": 25
+  },
+  {
+   "week": 211,
+   "home": "SUNY Cortland",
+   "away": "Amherst",
+   "homePoints": 26,
+   "awayPoints": 20
+  },
+  {
+   "week": 211,
+   "home": "Saint John's (MN)",
+   "away": "Hanover",
+   "homePoints": 52,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
    "home": "San Jos\u00e9 State",
    "away": "North Dakota State",
    "homePoints": 31,
    "awayPoints": 38
+  },
+  {
+   "week": 211,
+   "home": "Slippery Rock",
+   "away": "California (PA)",
+   "homePoints": 42,
+   "awayPoints": 21
   },
   {
    "week": 211,
@@ -217167,10 +217594,87 @@
   },
   {
    "week": 211,
+   "home": "South Florida",
+   "away": "Tulane",
+   "homePoints": 34,
+   "awayPoints": 24
+  },
+  {
+   "week": 211,
+   "home": "Southern",
+   "away": "Grambling",
+   "homePoints": 31,
+   "awayPoints": 29
+  },
+  {
+   "week": 211,
+   "home": "Springfield",
+   "away": "Wesleyan (CT)",
+   "homePoints": 31,
+   "awayPoints": 28
+  },
+  {
+   "week": 211,
+   "home": "Stanford",
+   "away": "SMU",
+   "homePoints": 35,
+   "awayPoints": 34
+  },
+  {
+   "week": 211,
+   "home": "Syracuse",
+   "away": "Notre Dame",
+   "homePoints": 17,
+   "awayPoints": 52
+  },
+  {
+   "week": 211,
+   "home": "Tennessee Tech",
+   "away": "Dayton",
+   "homePoints": 31,
+   "awayPoints": 13
+  },
+  {
+   "week": 211,
+   "home": "Texas A&M",
+   "away": "Texas",
+   "homePoints": 6,
+   "awayPoints": 16
+  },
+  {
+   "week": 211,
    "home": "Texas Tech",
    "away": "TCU",
    "homePoints": 48,
    "awayPoints": 27
+  },
+  {
+   "week": 211,
+   "home": "UCLA",
+   "away": "USC",
+   "homePoints": 10,
+   "awayPoints": 45
+  },
+  {
+   "week": 211,
+   "home": "UL Monroe",
+   "away": "Marshall",
+   "homePoints": 17,
+   "awayPoints": 27
+  },
+  {
+   "week": 211,
+   "home": "UNC Pembroke",
+   "away": "Newberry",
+   "homePoints": 44,
+   "awayPoints": 41
+  },
+  {
+   "week": 211,
+   "home": "UNLV",
+   "away": "Nevada",
+   "homePoints": 34,
+   "awayPoints": 14
   },
   {
    "week": 211,
@@ -217181,10 +217685,129 @@
   },
   {
    "week": 211,
+   "home": "Utah",
+   "away": "West Virginia",
+   "homePoints": 52,
+   "awayPoints": 28
+  },
+  {
+   "week": 211,
+   "home": "Utah State",
+   "away": "Texas State",
+   "homePoints": 37,
+   "awayPoints": 31
+  },
+  {
+   "week": 211,
+   "home": "Utica",
+   "away": "Dickinson",
+   "homePoints": 21,
+   "awayPoints": 17
+  },
+  {
+   "week": 211,
+   "home": "Valdosta State",
+   "away": "Carson Newman",
+   "homePoints": 21,
+   "awayPoints": 24
+  },
+  {
+   "week": 211,
+   "home": "Vanderbilt",
+   "away": "Tennessee",
+   "homePoints": 12,
+   "awayPoints": 26
+  },
+  {
+   "week": 211,
+   "home": "Virginia Tech",
+   "away": "Virginia",
+   "homePoints": 13,
+   "awayPoints": 37
+  },
+  {
+   "week": 211,
+   "home": "Wake Forest",
+   "away": "Duke",
+   "homePoints": 31,
+   "awayPoints": 7
+  },
+  {
+   "week": 211,
+   "home": "Washington & Jefferson",
+   "away": "Christopher Newport",
+   "homePoints": 27,
+   "awayPoints": 37
+  },
+  {
+   "week": 211,
+   "home": "Washington St. Louis",
+   "away": "Wartburg",
+   "homePoints": 17,
+   "awayPoints": 35
+  },
+  {
+   "week": 211,
+   "home": "Washington State",
+   "away": "San Diego State",
+   "homePoints": 20,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
+   "home": "Weber State",
+   "away": "Western Illinois",
+   "homePoints": 48,
+   "awayPoints": 10
+  },
+  {
+   "week": 211,
+   "home": "Western Kentucky",
+   "away": "Kennesaw State",
+   "homePoints": 31,
+   "awayPoints": 35
+  },
+  {
+   "week": 211,
    "home": "Western Michigan",
    "away": "Miami (OH)",
    "homePoints": 24,
    "awayPoints": 28
+  },
+  {
+   "week": 211,
+   "home": "Wheaton (IL)",
+   "away": "Monmouth (IL)",
+   "homePoints": 50,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
+   "home": "Wisconsin",
+   "away": "Minnesota",
+   "homePoints": 28,
+   "awayPoints": 5
+  },
+  {
+   "week": 211,
+   "home": "Wisconsin Platteville",
+   "away": "Hope",
+   "homePoints": 17,
+   "awayPoints": 0
+  },
+  {
+   "week": 211,
+   "home": "Wisconsin Whitewater",
+   "away": "Claremont Mudd Scripps",
+   "homePoints": 48,
+   "awayPoints": 14
+  },
+  {
+   "week": 211,
+   "home": "Wyoming",
+   "away": "UConn",
+   "homePoints": 10,
+   "awayPoints": 17
   }
  ]
 }
