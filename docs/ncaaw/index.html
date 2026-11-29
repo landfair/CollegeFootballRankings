@@ -55,6 +55,11 @@
   th.sorted::after{content:'\2193';margin-left:4px;color:var(--mark)}
   th.sorted.asc::after{content:'\2191'}
   .num{text-align:right;font-family:var(--mono)}
+  /* Movement sits left of the place and stays narrow: a glance column, not a
+     figure anyone reads precisely. The arrow carries the direction, so colour
+     is reinforcement rather than the only signal. */
+  .mv{text-align:right;font-family:var(--mono);font-size:11.5px;width:3.4em;
+    white-space:nowrap;letter-spacing:-.02em}
   .rk{text-align:right;font-family:var(--mono);color:var(--muted);width:3.5em}
   .tm{font-weight:600}
   .cf{color:var(--muted);font-size:12.5px}
@@ -733,7 +738,23 @@ function current(){
   const rows = W ? W.rows : rank(ENG,SEASON,h);
   /* Handed the ranking it sits beside, so a schedule figure averages the very
      ratings in the table and follows the pool and the weighting for free. */
-  return {h,g,rows,W,S:schedule(ENG,h,rows),P:split(ENG,h,W),
+  /* Last week's places, for the movement column. Basketball buckets by DAY,
+     not by week, so a week back is h-7 rather than h-1: comparing with
+     yesterday would show almost every team unmoved, since most of them did
+     not play. The window is clamped to the start of the season, and below a
+     week of data there is nothing to compare and the column stays empty.
+
+     The whole ranking is solved again at that horizon -- one extra solve per
+     redraw, where rankHistory() would walk every horizon for every row. It
+     compares the UNGATED place, the same figure the # column prints, so a
+     team never appears to move because the gate changed shape around it. */
+  const back=h-7;
+  const prev = back>=1
+    ? new Map((wm==='off' ? rank(ENG,SEASON,back)
+                          : weighted(ENG,SEASON,back,{mode:wm}).rows)
+        .map(r=>[r.team,r.rank]))
+    : null;
+  return {h,g,rows,W,prev,back,S:schedule(ENG,h,rows),P:split(ENG,h,W),
           gated:applyGate(ENG,rows,g.mode,g.n,h)};
 }
 
@@ -878,7 +899,7 @@ function sosInfo(S,rows){
 
 function renderList(){
   showView('list');
-  const {h,g,rows,W,S,P,gated}=current();
+  const {h,g,rows,W,prev,back,S,P,gated}=current();
   $('wkv').textContent=fmtDay(dayOf(h));
   /* The gate strikes a team through rather than dropping its row. Dropped rows
      left the # column running 1, 2, 3, 5, 8 with nothing to say what had fallen
@@ -1010,7 +1031,13 @@ function renderList(){
   /* Ranked over the whole field rather than the gated view, so 'hardest of 138'
      does not shift about as the gate opens and shuts. */
   const SI=sosInfo(S,rows);
+  /* Movement is how far the team has climbed, so a riser sorts above a
+     faller: the value is places GAINED and lowBest is false. */
+  const mv=r=>{ if(!prev) return null;
+    const p=prev.get(r.team); return p==null?null:p-r.rank; };
   const COLS=[
+    {k:'move',  h:'+/\u2212',   cls:'mv',  lowBest:false, v:mv,
+     tip:'Places gained over the past week, on the same ranking this page is showing: green is a climb, red a fall. It compares the place in the # column, before the victors gate, so a team never appears to move because the gate changed shape around it. A dash means there is nothing to compare \u2014 the first week of a season, or a team with no game the chosen field scores.'},
     {k:'rank',  h:'#',          cls:'rk',  lowBest:true,  v:r=>r.rank},
     {k:'team',  h:'Team',       cls:'',    lowBest:true,  v:r=>r.team, text:true},
     {k:'conf',  h:'Conference', cls:'cf',  lowBest:true,  v:r=>r.conference||'', text:true},
@@ -1041,7 +1068,9 @@ function renderList(){
      tip:'How far above its Coaches Poll place this ranking puts the team. Positive means this system is higher on them.'},
     ]:[]),
   ];
-  const col=COLS.find(c=>c.k===sortKey)||COLS[0];
+  /* Named rather than COLS[0]: the first column is now movement, and an
+     unrecognised sort key should fall back to the ranking, not to that. */
+  const col=COLS.find(c=>c.k===sortKey)||COLS.find(c=>c.k==='rank');
   const dir=sortAsc?1:-1;
   const sorted=[...shown].sort((x,y)=>{
     const a=col.v(x), b=col.v(y);
@@ -1091,6 +1120,23 @@ function renderList(){
      under a strict field some games are played but never scored. */
   const scoreCell=(v,n)=>v==null?'<td class="num nr">—</td>'
     :`<td class="num" title="${esc('Mean of the '+n+' scored '+(n===1?'game':'games')+' in this half.')}">${v.toFixed(1)}</td>`;
+  /* An arrow and a number rather than a signed integer: the direction should
+     read at a glance without parsing a sign. "new" marks a team that has
+     entered the ranking since last week, which a dash would wrongly imply had
+     held still. */
+  const moveCell=r=>{
+    if(!prev) return '<td class="mv nr"></td>';
+    const p=prev.get(r.team);
+    if(p==null) return `<td class="mv nr" title="${esc('Not in the ranking a week ago.')}">new</td>`;
+    const d=p-r.rank;
+    if(d===0) return `<td class="mv nr" title="${esc('Held #'+r.rank+' over the week.')}">\u2013</td>`;
+    const up=d>0;
+    return `<td class="mv ${up?'up':'dn'}" title="${esc(
+      `${up?'Up':'Down'} ${Math.abs(d)} from #${p} a week ago`+
+      (typeof fmtDay==='function'&&typeof dayOf==='function'
+        ? ` (${fmtDay(dayOf(back))}).`:'.'))}">`+
+      `${up?'\u25b2':'\u25bc'}${Math.abs(d)}</td>`;
+  };
   const delta=(p,o)=>{
     if(p==null) return '<td class="num nr">—</td>';
     const d=p-o;
@@ -1108,7 +1154,7 @@ function renderList(){
   for(const r of sorted){
     const a=HASPOLLS?(apR.get(r.team)??null):null, c=HASPOLLS?(coR.get(r.team)??null):null;
     const x=out.has(r.team);
-    html+=`<tr${x?' class="gated"':''}><td class="rk">${r.rank}</td>`+
+    html+=`<tr${x?' class="gated"':''}>${moveCell(r)}<td class="rk">${r.rank}</td>`+
       `<td><button class="tm" data-t="${esc(r.team)}"`+
       (x?` title="${esc(gtip)}" aria-label="${esc(r.team)}, excluded by the victors gate"`:'')+
       `>${logo(r.team)}${esc(r.team)}</button></td>`+
