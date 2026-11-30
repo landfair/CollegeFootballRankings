@@ -30,7 +30,11 @@
   header{border-bottom:1px solid var(--rule);margin-bottom:22px}
   .bar{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:20px 0 14px}
   h1{font-size:21px;margin:0;letter-spacing:-.01em}
-  nav{margin-left:auto;display:flex;gap:16px}
+  /* The nav grew past the window as views were added, pushing the whole page
+     into a sideways scroll. It wraps now instead, and aligns right so a
+     second line sits under the first rather than under the title. */
+  nav{margin-left:auto;display:flex;gap:10px 16px;flex-wrap:wrap;
+    justify-content:flex-end}
   nav a{color:var(--muted);text-decoration:none;font-size:14px}
   nav a:hover,nav a[aria-current]{color:var(--ink)}
   .sport{font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
@@ -373,6 +377,38 @@
     color:var(--muted);cursor:pointer;margin-bottom:4px}
   details.cdef summary span{text-transform:none;letter-spacing:0}
   /* Two ways into the correlations, and the controls for each. */
+  /* ---- Conferences view ---- */
+  /* Nine columns do not fit a phone, and shrinking them to fit would make
+     the figures unreadable. The table scrolls inside its own box instead, so
+     the PAGE never scrolls sideways. */
+  .mscroll{overflow-x:auto;margin:10px 0 18px}
+  table.mad{width:100%;border-collapse:collapse;font-size:13px;min-width:34em}
+  table.mad th,table.mad td{padding:5px 8px;border-bottom:1px solid var(--rule);
+    text-align:left;vertical-align:middle}
+  table.mad th{font-size:11px;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  table.mad td.num,table.mad th.num{text-align:right;font-family:var(--mono)}
+  table.mad .gap{border-left:1px solid var(--rule);padding-left:12px}
+  table.mad th.grp{text-align:center;border-bottom:0;padding-bottom:1px;
+    color:var(--ink);font-size:11.5px}
+  table.mad tr.tot td{font-weight:700;
+    background:color-mix(in srgb,var(--mark) 10%,transparent)}
+  table.mad td.nr,table.mad .nr{color:var(--muted)}
+  table.mad button.tm{font-size:13px;padding:0;border:0;background:0;
+    color:inherit;cursor:pointer;text-align:left;font-weight:600}
+  table.mad button.tm:hover{text-decoration:underline}
+  table.mad .lg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+  /* An opponent's place beside its name: a separate token, never joined to
+     the word -- "Clemson #37", not "Clemson#37". */
+  .sd{font-family:var(--mono);font-size:9.5px;color:var(--muted);
+    margin-left:5px;padding:0 3px;border:1px solid var(--rule);border-radius:3px;
+    line-height:1.5;display:inline-block;vertical-align:1px}
+  .mlede{font-size:14.5px;line-height:1.6;margin:0 0 12px;max-width:62em}
+  .mlede b{font-weight:650}
+  .mdrop{font-size:11.5px;color:var(--muted);margin:-6px 0 16px;font-style:italic}
+  .mnotes{font-size:12.5px;color:var(--muted);line-height:1.55;
+    padding-left:18px;margin:6px 0 20px}
+  .mnotes li{margin-bottom:7px}
+  .mnotes b{color:var(--ink)}
   .cmodes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
   .cmode{background:none;border:1px solid var(--rule);border-radius:999px;padding:5px 14px;
     font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
@@ -486,7 +522,7 @@
 <header>
   <div class="bar">
     <h1>Recursive Rankings <span class="sport">football</span></h1>
-    <nav><a href="./" aria-current="page">Rankings</a><a href="#stats">Stats</a><a href="#corr">Correlations</a><a href="#years">Year by year</a><a href="#slates">Slates</a><a href="#backtest">Backtest</a><a href="about.html">About</a><a href="ncaam/">NCAAM</a><a href="ncaaw/">NCAAW</a></nav>
+    <nav><a href="./" aria-current="page">Rankings</a><a href="#stats">Stats</a><a href="#corr">Correlations</a><a href="#years">Year by year</a><a href="#conf">Conferences</a><a href="#slates">Slates</a><a href="#backtest">Backtest</a><a href="about.html">About</a><a href="ncaam/">NCAAM</a><a href="ncaaw/">NCAAW</a></nav>
     <button class="iconbtn" id="gearbtn" title="Settings" aria-label="Settings">&#9881;</button>
     <button class="iconbtn" id="helpbtn" title="How this works" aria-label="How this works">?</button>
   </div>
@@ -655,6 +691,7 @@ them feeds the ranking.</p>
 <div id="statsview" hidden></div>
 <div id="corrview" hidden></div>
 <div id="yearsview" hidden></div>
+<div id="confview" hidden></div>
 
 <footer>Game results and polls from
 <a href="https://collegefootballdata.com">collegefootballdata.com</a>.
@@ -897,6 +934,7 @@ function parseHash(){
   if(/^#stats$/.test(location.hash)) return {kind:'stats'};
   if(/^#corr$/.test(location.hash)) return {kind:'corr'};
   if(/^#years$/.test(location.hash)) return {kind:'years'};
+  if(/^#conf$/.test(location.hash)) return {kind:'conf'};
   return {kind:'list'};
 }
 const sameView=(a,b)=>a.kind===b.kind&&a.team===b.team&&a.bucket===b.bucket;
@@ -908,6 +946,7 @@ function showView(which){
   $('statsview').hidden=which!=='stats';
   $('corrview').hidden=which!=='corr';
   $('yearsview').hidden=which!=='years';
+  $('confview').hidden=which!=='conf';
 }
 /* ---- team logos ---------------------------------------------------------
    Every team named on the page carries its logo: the table, a team page and
@@ -962,6 +1001,7 @@ function render(){
   else if(VIEW.kind==='stats') renderStats();
   else if(VIEW.kind==='corr') renderCorr();
   else if(VIEW.kind==='years') renderYears();
+  else if(VIEW.kind==='conf') renderConf();
   else renderList();
 }
 
@@ -2632,6 +2672,260 @@ async function yrsOne(y){
                            TS:season.teamStats});
   return {year:y,data,C};
 }
+
+/* ---- Conferences --------------------------------------------------------
+   What a conference's out-of-conference record is actually worth, and how
+   expansion changed it.
+
+   The question this view exists for: the SEC went 45-3 outside its own
+   membership in 2026, a figure quoted as proof of dominance. Is it?
+
+   Two things have to be separated before that record means anything.
+
+   HOW MANY games were played outside. A conference that grows plays more of
+   its schedule against itself, so its record outside is drawn from fewer
+   games and says less. The SEC's out-of-conference games per team fell from
+   4.00 before expansion to 3.00 in 2026 -- a quarter fewer -- and the ACC
+   shows the same pattern, 4.00 down to 3.29. The Big Ten and Big 12 are at
+   3.00 too but were already there before expanding, so 3.00 reads as a floor
+   the big conferences converge on rather than a consequence of growth.
+
+   WHO those games were against. This is where the common story turns out to
+   be wrong, at least here. The SEC's mean opponent rating out of conference
+   in 2026 is 40.5, the highest since 2019 and well above its 2024 and 2025
+   figures. The conference did not buy its record by scheduling down; it
+   played slightly harder opposition than usual and beat nearly all of it.
+
+   So the honest reading is narrower than either story: the record is strong
+   AND it rests on fewer games than it used to. A 45-3 built from 48 games
+   carries less information than a 48-8 built from 56, and expansion is what
+   took those games away.
+
+   Every figure is regular season only, weeks 1-14, in every year. Bowls are
+   almost entirely out of conference and would otherwise flatter a finished
+   season against an unfinished one; measured on past seasons they add about
+   four games to a conference this size. */
+const CONF_WATCH=['SEC','Big Ten','Big 12','ACC','Pac-12','American Athletic',
+  'Mountain West','Sun Belt','Conference USA','Mid-American'];
+const CONF_WEEKS=14;
+let confPick='SEC', confToken=0;
+const CONFCACHE=new Map();
+
+function confOne(season,eng,rows,name){
+  const set=new Set(rows.filter(r=>r.conference===name).map(r=>r.team));
+  if(!set.size) return null;
+  const key=new Map(rows.map(r=>[r.team,r.key]));
+  const rank=new Map(rows.map(r=>[r.team,r.rank]));
+  let w=0,l=0,inside=0,unrated=0,top40=0;
+  const ks=[], losses=[], wins=[];
+  for(const g of season.games){
+    if(g.week>CONF_WEEKS) continue;
+    const a=set.has(g.winner), b=set.has(g.loser);
+    if(!a&&!b) continue;
+    if(a&&b){ inside++; continue; }
+    const opp=a?g.loser:g.winner, me=a?g.winner:g.loser;
+    if(a){ w++; } else { l++; }
+    const k=key.get(opp);
+    if(k==null) unrated++; else { ks.push(k); if((rank.get(opp)??1e9)<=40) top40++; }
+    (a?wins:losses).push({week:g.week,me,opp,margin:g.margin,
+      oppRank:rank.get(opp)??null});
+  }
+  ks.sort((x,y)=>x-y);
+  const n=ks.length;
+  return {name,size:set.size,w,l,games:w+l,inside,unrated,top40,
+    pct:(w+l)?100*w/(w+l):null,
+    per:(w+l)/set.size,
+    mean:n?ks.reduce((a,b)=>a+b,0)/n:null,
+    median:n?ks[Math.floor(n/2)]:null,
+    losses:losses.sort((a,b)=>a.week-b.week),
+    best:wins.filter(x=>x.oppRank!=null).sort((a,b)=>a.oppRank-b.oppRank).slice(0,5)};
+}
+
+async function confSeason(year){
+  const m=$('smode').value, pl=$('pmode').value, wm=$('wmode').value;
+  const ck=`${year}|${m}|${pl}|${wm}`;
+  if(CONFCACHE.has(ck)) return CONFCACHE.get(ck);
+  if(!CACHE.has(year)){
+    const res=await fetch('season-'+year+'.json',{cache:'no-cache'});
+    if(!res.ok) return null;
+    CACHE.set(year,{season:ingest(await res.json()),eng:{}});
+  }
+  const c=CACHE.get(year), ek=m+'|'+pl+'|1';
+  if(!c.eng[ek]) c.eng[ek]={eng:engine(c.season,{scoring:m,pool:pl}),season:c.season};
+  const {eng,season}=c.eng[ek];
+  const h=Math.max(...eng.byWeek.keys());
+  if(!Number.isFinite(h)) return null;
+  const W=wm==='off'?null:weighted(eng,season,h,{mode:wm});
+  const rows=W?W.rows:rank(eng,season,h);
+  const names=[...new Set(rows.map(r=>r.conference).filter(Boolean))];
+  const out={year,byConf:new Map()};
+  for(const nm of names){
+    const d=confOne(season,eng,rows,nm);
+    if(d&&d.games) out.byConf.set(nm,d);
+  }
+  CONFCACHE.set(ck,out);
+  return out;
+}
+
+const confHead=()=>'<p><button class="back" id="back">&larr; Rankings</button> '+
+  '<button class="back" id="toyrs3">Year by year &rarr;</button></p>'+
+  '<div class="thead"><h2>Conferences</h2>'+
+  '<span class="sub" id="confsub"></span></div>';
+function confWireHead(){
+  $('back').onclick=()=>go(null);
+  $('toyrs3').onclick=()=>go({kind:'years'});
+}
+
+async function renderConf(){
+  showView('conf');
+  const host=$('confview'), tok=++confToken;
+  const years=[...$('season').options].map(o=>o.value)
+    .filter(v=>/^\d{4}$/.test(v)).map(Number).sort((a,b)=>a-b);
+  if(years.length<2){ host.innerHTML=confHead()+
+    '<p class="msg">Fewer than two seasons on file.</p>'; confWireHead(); return; }
+  host.innerHTML=confHead()+'<p class="msg">Reading every season…</p>';
+  confWireHead();
+  const all=[];
+  for(const y of years){
+    const d=await confSeason(y);
+    if(tok!==confToken) return;
+    if(d) all.push(d);
+  }
+  if(tok!==confToken) return;
+  paintConf(all);
+}
+
+function paintConf(all){
+  const host=$('confview');
+  const latest=all[all.length-1];
+  /* Conferences worth listing: the ones that still exist in the newest
+     season, biggest first, so a defunct league does not head the picker. */
+  const live=[...latest.byConf.values()].sort((a,b)=>b.size-a.size||
+    a.name.localeCompare(b.name));
+  if(!live.some(c=>c.name===confPick)) confPick=live[0]?live[0].name:null;
+  if(!confPick){ host.innerHTML=confHead()+'<p class="msg">No conference data.</p>';
+    confWireHead(); return; }
+
+  const series=all.map(d=>({year:d.year,c:d.byConf.get(confPick)}))
+    .filter(x=>x.c);
+  const now=series[series.length-1];
+  const sg=v=>v==null?'—':v.toFixed(1);
+
+  const picker='<div class="cmodes" role="tablist">'+live.map(c=>
+    `<button class="cmode" role="tab" data-cf="${esc(c.name)}" `+
+    `aria-selected="${c.name===confPick}">${esc(c.name)}</button>`).join('')+'</div>';
+
+  /* The lede states the finding for whichever conference is selected, with
+     the numbers that support it, rather than asserting the SEC's case and
+     leaving the rest to be read off a table. */
+  const first=series[0], last=now;
+  const dPer=last.c.per-first.c.per;
+  const dMean=(last.c.mean!=null&&first.c.mean!=null)?last.c.mean-first.c.mean:null;
+  const lede=`<p class="mlede">A conference’s record outside its own `+
+    `membership is the usual evidence for how strong it is. Two things decide `+
+    `what that record is worth: <b>how many</b> games it rests on, and `+
+    `<b>who</b> they were against. Expansion moves the first — a bigger `+
+    `league plays more of its season against itself — and scheduling moves `+
+    `the second.</p>`+
+    `<p class="mlede"><b>${esc(confPick)}</b> went <b>${last.c.w}–${last.c.l}</b> `+
+    `out of conference in ${esc(histLabel(last.year))}, `+
+    `<b>${last.c.pct.toFixed(1)}%</b>, from <b>${last.c.games}</b> games across `+
+    `<b>${last.c.size}</b> teams — ${last.c.per.toFixed(2)} each. In `+
+    `${esc(histLabel(first.year))} it played ${first.c.per.toFixed(2)} each`+
+    (Math.abs(dPer)>=0.05
+      ? `, so it now plays <b>${dPer<0?'fewer':'more'}</b> games outside itself `+
+        `than it did`
+      : `, almost the same`)+
+    `. The teams it met rated <b>${sg(last.c.mean)}</b> on average against `+
+    `<b>${sg(first.c.mean)}</b> then`+
+    (dMean==null?'' : dMean>1?' — <b>harder</b> opposition, not easier'
+      : dMean<-1?' — <b>easier</b> opposition' : ', much the same')+
+    `.</p>`;
+
+  const rows=series.map(x=>{
+    const c=x.c;
+    return `<tr><td class="st">${esc(histLabel(x.year))}</td>`+
+      `<td class="num">${c.size}</td>`+
+      `<td class="num">${c.w}–${c.l}</td>`+
+      `<td class="num">${c.pct.toFixed(1)}%</td>`+
+      `<td class="num gap" title="${esc('Out-of-conference games divided by the number of teams. A bigger conference plays more of its season against itself, so this falls as it grows.')}">${c.per.toFixed(2)}</td>`+
+      `<td class="num">${c.games}</td>`+
+      `<td class="num gap" title="${esc('Mean rating of the teams it played outside the conference, on the same scale as the Rating column of the ranking.')}">${sg(c.mean)}</td>`+
+      `<td class="num">${c.top40}</td>`+
+      `<td class="num nr" title="${esc('Opponents with no rating in the chosen field — lower division, almost always.')}">${c.unrated}</td></tr>`;
+  }).join('');
+  const table=`<div class="mscroll"><table class="mad"><thead><tr><th></th>`+
+    `<th class="num grp" colspan="3">Out of conference</th>`+
+    `<th class="num grp gap" colspan="2">How much of it</th>`+
+    `<th class="num grp gap" colspan="3">Against whom</th></tr>`+
+    `<tr><th>Season</th><th class="num">Teams</th><th class="num">Record</th>`+
+    `<th class="num">Win%</th><th class="num gap">Per team</th>`+
+    `<th class="num">Games</th><th class="num gap">Mean opp</th>`+
+    `<th class="num">Top 40</th><th class="num">Unrated</th>`+
+    `</tr></thead><tbody>${rows}</tbody></table></div>`;
+
+  /* Every conference in the newest season, so the selected one can be read
+     against its peers rather than only against its own past. */
+  const peers=[...latest.byConf.values()]
+    .filter(c=>c.games>=8).sort((a,b)=>b.pct-a.pct)
+    .map(c=>`<tr${c.name===confPick?' class="tot"':''}>`+
+      `<td class="st">${esc(c.name)}</td><td class="num">${c.size}</td>`+
+      `<td class="num">${c.w}–${c.l}</td>`+
+      `<td class="num">${c.pct.toFixed(1)}%</td>`+
+      `<td class="num gap">${c.per.toFixed(2)}</td>`+
+      `<td class="num gap">${sg(c.mean)}</td></tr>`).join('');
+
+  const L=now.c.losses;
+  const lossList=L.length
+    ? `<div class="mscroll"><table class="mad"><thead><tr><th>Week</th>`+
+      `<th>Lost</th><th>To</th>`+
+      `<th class="num">By</th></tr></thead><tbody>`+
+      L.map(x=>`<tr><td class="st">${x.week}</td>`+
+        `<td>${madConfTeam(x.me)}</td><td>${madConfTeam(x.opp)}`+
+        (x.oppRank?`<span class="sd">#${x.oppRank}</span>`:'')+`</td>`+
+        `<td class="num">${x.margin}</td></tr>`).join('')+'</tbody></table></div>'
+    : '<p class="mdrop">No out-of-conference defeats.</p>';
+
+  host.innerHTML=confHead()+picker+lede+table+
+    `<div class="thead"><h3>Every conference, ${esc(histLabel(latest.year))}</h3></div>`+
+    `<p class="slateintro">Ordered by out-of-conference win rate. Per team and `+
+    `mean opponent say how much that rate rests on and what it was won against.</p>`+
+    `<div class="mscroll"><table class="mad"><thead><tr><th>Conference</th>`+
+    `<th class="num">Teams</th>`+
+    `<th class="num">Record</th><th class="num">Win%</th>`+
+    `<th class="num gap">Per team</th><th class="num gap">Mean opp</th>`+
+    `</tr></thead><tbody>${peers}</tbody></table></div>`+
+    `<div class="thead"><h3>${esc(confPick)} defeats, ${esc(histLabel(now.year))}</h3></div>`+
+    `<p class="slateintro">Every out-of-conference game it lost, with where `+
+    `this ranking places the team that beat it. A record is only as good as `+
+    `the opposition that broke it.</p>`+
+    lossList+
+    `<ul class="mnotes">`+
+    `<li><b>Regular season only, weeks 1 to ${CONF_WEEKS}, in every year.</b> `+
+    `Bowls are almost entirely out of conference, so counting them would `+
+    `flatter a finished season against one still being played; on past `+
+    `seasons they add about four games to a conference this size.</li>`+
+    `<li><b>A win rate alone says very little.</b> It rests on however many `+
+    `games the schedule happened to contain, and those games are chosen. The `+
+    `two columns beside it are what make it readable: a high rate over few `+
+    `games against weak opposition is a different claim from the same rate `+
+    `over many against strong.</li>`+
+    `<li><b>Unrated opponents are counted in the record but not in the mean.</b> `+
+    `A lower-division team has no rating to average, so a conference that `+
+    `plays more of them shows a thinner <i>Games</i> column against its `+
+    `<i>Mean opp</i> rather than a flattered average.</li>`+
+    `</ul>`;
+  $('confsub').textContent=`${live.length} conferences, `+
+    `${all.length} seasons, regular season only`;
+  confWireHead();
+  host.querySelectorAll('button[data-cf]').forEach(b=>b.onclick=()=>{
+    confPick=b.dataset.cf; paintConf(all);
+  });
+  host.querySelectorAll('button.tm').forEach(b=>b.onclick=()=>
+    go({kind:'team',team:b.dataset.t}));
+}
+const madConfTeam=t=>`<button class="tm" data-t="${esc(t)}">${logo(t)}${esc(t)}</button>`;
+
 async function renderYears(){
   showView('years');
   const host=$('yearsview'), tok=++yrsToken;
@@ -4323,6 +4617,7 @@ function go(v){
              : VIEW.kind==='stats' ? 'stats'
              : VIEW.kind==='corr' ? 'corr'
              : VIEW.kind==='years' ? 'years'
+             : VIEW.kind==='conf' ? 'conf'
              : VIEW.kind==='backtest' ? 'backtest'
              : '';
   if(want) location.hash=want;

@@ -26,7 +26,11 @@
   header{border-bottom:1px solid var(--rule);margin-bottom:22px}
   .bar{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:20px 0 14px}
   h1{font-size:21px;margin:0;letter-spacing:-.01em}
-  nav{margin-left:auto;display:flex;gap:16px}
+  /* The nav grew past the window as views were added, pushing the whole page
+     into a sideways scroll. It wraps now instead, and aligns right so a
+     second line sits under the first rather than under the title. */
+  nav{margin-left:auto;display:flex;gap:10px 16px;flex-wrap:wrap;
+    justify-content:flex-end}
   nav a{color:var(--muted);text-decoration:none;font-size:14px}
   nav a:hover,nav a[aria-current]{color:var(--ink)}
   .lede{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:62ch}
