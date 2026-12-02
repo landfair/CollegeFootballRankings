@@ -15098,6 +15098,222 @@
      "team": "Baylor"
     }
    ]
+  },
+  {
+   "poll": "AP Top 25",
+   "week": 5,
+   "pollDate": "2026-11-30",
+   "throughWeek": 29,
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "South Carolina"
+    },
+    {
+     "rank": 2,
+     "team": "Michigan"
+    },
+    {
+     "rank": 3,
+     "team": "Louisville"
+    },
+    {
+     "rank": 4,
+     "team": "USC"
+    },
+    {
+     "rank": 5,
+     "team": "Texas"
+    },
+    {
+     "rank": 6,
+     "team": "UConn"
+    },
+    {
+     "rank": 7,
+     "team": "LSU"
+    },
+    {
+     "rank": 8,
+     "team": "Iowa"
+    },
+    {
+     "rank": 9,
+     "team": "Duke"
+    },
+    {
+     "rank": 10,
+     "team": "UCLA"
+    },
+    {
+     "rank": 11,
+     "team": "Kentucky"
+    },
+    {
+     "rank": 12,
+     "team": "Notre Dame"
+    },
+    {
+     "rank": 13,
+     "team": "Vanderbilt"
+    },
+    {
+     "rank": 14,
+     "team": "Oklahoma"
+    },
+    {
+     "rank": 15,
+     "team": "TCU"
+    },
+    {
+     "rank": 16,
+     "team": "Washington"
+    },
+    {
+     "rank": 17,
+     "team": "Minnesota"
+    },
+    {
+     "rank": 18,
+     "team": "Maryland"
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State"
+    },
+    {
+     "rank": 20,
+     "team": "Illinois"
+    },
+    {
+     "rank": 21,
+     "team": "Ole Miss"
+    },
+    {
+     "rank": 22,
+     "team": "Nebraska"
+    },
+    {
+     "rank": 23,
+     "team": "West Virginia"
+    },
+    {
+     "rank": 24,
+     "team": "North Carolina"
+    },
+    {
+     "rank": 25,
+     "team": "Baylor"
+    }
+   ]
+  },
+  {
+   "poll": "Coaches Poll",
+   "week": 5,
+   "pollDate": "2026-12-01",
+   "throughWeek": 30,
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "South Carolina"
+    },
+    {
+     "rank": 2,
+     "team": "Michigan"
+    },
+    {
+     "rank": 3,
+     "team": "Louisville"
+    },
+    {
+     "rank": 4,
+     "team": "USC"
+    },
+    {
+     "rank": 5,
+     "team": "Texas"
+    },
+    {
+     "rank": 6,
+     "team": "LSU"
+    },
+    {
+     "rank": 7,
+     "team": "UConn"
+    },
+    {
+     "rank": 8,
+     "team": "Kentucky"
+    },
+    {
+     "rank": 9,
+     "team": "Duke"
+    },
+    {
+     "rank": 10,
+     "team": "UCLA"
+    },
+    {
+     "rank": 11,
+     "team": "Iowa"
+    },
+    {
+     "rank": 12,
+     "team": "Notre Dame"
+    },
+    {
+     "rank": 13,
+     "team": "Vanderbilt"
+    },
+    {
+     "rank": 14,
+     "team": "Oklahoma"
+    },
+    {
+     "rank": 15,
+     "team": "TCU"
+    },
+    {
+     "rank": 16,
+     "team": "Minnesota"
+    },
+    {
+     "rank": 17,
+     "team": "Washington"
+    },
+    {
+     "rank": 18,
+     "team": "Maryland"
+    },
+    {
+     "rank": 19,
+     "team": "Illinois"
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State"
+    },
+    {
+     "rank": 21,
+     "team": "Nebraska"
+    },
+    {
+     "rank": 22,
+     "team": "West Virginia"
+    },
+    {
+     "rank": 23,
+     "team": "Ole Miss"
+    },
+    {
+     "rank": 24,
+     "team": "North Carolina"
+    },
+    {
+     "rank": 25,
+     "team": "Baylor"
+    }
+   ]
   }
  ],
  "teamStats": {

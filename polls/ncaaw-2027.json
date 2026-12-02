@@ -792,6 +792,322 @@
      "points": 57
     }
    ]
+  },
+  {
+   "poll": "AP Top 25",
+   "week": 5,
+   "pollDate": "2026-11-30",
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "South Carolina",
+     "record": "9-0",
+     "points": 825,
+     "firstPlace": 33
+    },
+    {
+     "rank": 2,
+     "team": "Michigan",
+     "record": "7-0",
+     "points": 789
+    },
+    {
+     "rank": 3,
+     "team": "Louisville",
+     "record": "11-0",
+     "points": 748
+    },
+    {
+     "rank": 4,
+     "team": "USC",
+     "record": "7-1",
+     "points": 729
+    },
+    {
+     "rank": 5,
+     "team": "Texas",
+     "record": "8-0",
+     "points": 677
+    },
+    {
+     "rank": 6,
+     "team": "UConn",
+     "record": "5-3",
+     "points": 628
+    },
+    {
+     "rank": 7,
+     "team": "LSU",
+     "record": "9-0",
+     "points": 588
+    },
+    {
+     "rank": 8,
+     "team": "Iowa",
+     "record": "7-1",
+     "points": 584
+    },
+    {
+     "rank": 9,
+     "team": "Duke",
+     "record": "6-1",
+     "points": 559
+    },
+    {
+     "rank": 10,
+     "team": "UCLA",
+     "record": "8-0",
+     "points": 518
+    },
+    {
+     "rank": 11,
+     "team": "Kentucky",
+     "record": "8-0",
+     "points": 502
+    },
+    {
+     "rank": 12,
+     "team": "Notre Dame",
+     "record": "7-0",
+     "points": 474
+    },
+    {
+     "rank": 13,
+     "team": "Vanderbilt",
+     "record": "8-1",
+     "points": 450
+    },
+    {
+     "rank": 14,
+     "team": "Oklahoma",
+     "record": "8-0",
+     "points": 412
+    },
+    {
+     "rank": 15,
+     "team": "TCU",
+     "record": "10-0",
+     "points": 358
+    },
+    {
+     "rank": 16,
+     "team": "Washington",
+     "record": "8-0",
+     "points": 332
+    },
+    {
+     "rank": 17,
+     "team": "Minnesota",
+     "record": "8-0",
+     "points": 280
+    },
+    {
+     "rank": 18,
+     "team": "Maryland",
+     "record": "6-1",
+     "points": 275
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State",
+     "record": "6-2",
+     "points": 213
+    },
+    {
+     "rank": 20,
+     "team": "Illinois",
+     "record": "6-0",
+     "points": 183
+    },
+    {
+     "rank": 21,
+     "team": "Ole Miss",
+     "record": "6-1",
+     "points": 152
+    },
+    {
+     "rank": 22,
+     "team": "Nebraska",
+     "record": "7-0",
+     "points": 139
+    },
+    {
+     "rank": 23,
+     "team": "West Virginia",
+     "record": "6-1",
+     "points": 89
+    },
+    {
+     "rank": 24,
+     "team": "North Carolina",
+     "record": "7-2",
+     "points": 83
+    },
+    {
+     "rank": 25,
+     "team": "Baylor",
+     "record": "8-1",
+     "points": 81
+    }
+   ]
+  },
+  {
+   "poll": "Coaches Poll",
+   "week": 5,
+   "pollDate": "2026-12-01",
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "South Carolina",
+     "record": "9-0",
+     "points": 800,
+     "firstPlace": 32
+    },
+    {
+     "rank": 2,
+     "team": "Michigan",
+     "record": "8-0",
+     "points": 767
+    },
+    {
+     "rank": 3,
+     "team": "Louisville",
+     "record": "11-0",
+     "points": 728
+    },
+    {
+     "rank": 4,
+     "team": "USC",
+     "record": "7-1",
+     "points": 670
+    },
+    {
+     "rank": 5,
+     "team": "Texas",
+     "record": "8-0",
+     "points": 663
+    },
+    {
+     "rank": 6,
+     "team": "LSU",
+     "record": "9-0",
+     "points": 615
+    },
+    {
+     "rank": 7,
+     "team": "UConn",
+     "record": "5-3",
+     "points": 576
+    },
+    {
+     "rank": 8,
+     "team": "Kentucky",
+     "record": "8-0",
+     "points": 552
+    },
+    {
+     "rank": 9,
+     "team": "Duke",
+     "record": "6-1",
+     "points": 533
+    },
+    {
+     "rank": 10,
+     "team": "UCLA",
+     "record": "8-0",
+     "points": 514
+    },
+    {
+     "rank": 11,
+     "team": "Iowa",
+     "record": "7-1",
+     "points": 475
+    },
+    {
+     "rank": 12,
+     "team": "Notre Dame",
+     "record": "7-0",
+     "points": 465
+    },
+    {
+     "rank": 13,
+     "team": "Vanderbilt",
+     "record": "8-1",
+     "points": 408
+    },
+    {
+     "rank": 14,
+     "team": "Oklahoma",
+     "record": "8-0",
+     "points": 400
+    },
+    {
+     "rank": 15,
+     "team": "TCU",
+     "record": "10-0",
+     "points": 347
+    },
+    {
+     "rank": 16,
+     "team": "Minnesota",
+     "record": "8-0",
+     "points": 341
+    },
+    {
+     "rank": 17,
+     "team": "Washington",
+     "record": "8-0",
+     "points": 325
+    },
+    {
+     "rank": 18,
+     "team": "Maryland",
+     "record": "6-1",
+     "points": 255
+    },
+    {
+     "rank": 19,
+     "team": "Illinois",
+     "record": "6-0",
+     "points": 193
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State",
+     "record": "6-2",
+     "points": 193
+    },
+    {
+     "rank": 21,
+     "team": "Nebraska",
+     "record": "7-0",
+     "points": 129
+    },
+    {
+     "rank": 22,
+     "team": "West Virginia",
+     "record": "7-1",
+     "points": 126
+    },
+    {
+     "rank": 23,
+     "team": "Ole Miss",
+     "record": "6-1",
+     "points": 115
+    },
+    {
+     "rank": 24,
+     "team": "North Carolina",
+     "record": "7-2",
+     "points": 81
+    },
+    {
+     "rank": 25,
+     "team": "Baylor",
+     "record": "8-1",
+     "points": 37
+    }
+   ]
   }
  ]
 }
