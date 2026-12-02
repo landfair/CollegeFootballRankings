@@ -931,11 +931,6 @@
    "division": "FCS"
   },
   {
-   "name": "Birmingham-Southern",
-   "conference": "Southern Athletic",
-   "division": "FCS"
-  },
-  {
    "name": "Black Hills State",
    "conference": "Rocky Mountain",
    "division": "FCS"
@@ -1158,11 +1153,6 @@
   {
    "name": "Chattanooga",
    "conference": "Southern",
-   "division": "FCS"
-  },
-  {
-   "name": "Cheyney",
-   "conference": "Pennsylvania State Athletic",
    "division": "FCS"
   },
   {
@@ -2408,11 +2398,6 @@
   {
    "name": "Norwich",
    "conference": "NEWMAC",
-   "division": "FCS"
-  },
-  {
-   "name": "Notre Dame College",
-   "conference": "Mountain East",
    "division": "FCS"
   },
   {
@@ -5484,13 +5469,6 @@
    "away": "Alvernia",
    "homePoints": 25,
    "awayPoints": 21
-  },
-  {
-   "week": 2,
-   "home": "King's",
-   "away": "Wilkes",
-   "homePoints": 0,
-   "awayPoints": 7
   },
   {
    "week": 2,
@@ -33177,6 +33155,113 @@
   },
   {
    "week": 14,
+   "poll": "CFP Rankings",
+   "throughWeek": 14,
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "Georgia"
+    },
+    {
+     "rank": 2,
+     "team": "Utah"
+    },
+    {
+     "rank": 3,
+     "team": "Texas"
+    },
+    {
+     "rank": 4,
+     "team": "Notre Dame"
+    },
+    {
+     "rank": 5,
+     "team": "Tennessee"
+    },
+    {
+     "rank": 6,
+     "team": "Miami"
+    },
+    {
+     "rank": 7,
+     "team": "Wake Forest"
+    },
+    {
+     "rank": 8,
+     "team": "BYU"
+    },
+    {
+     "rank": 9,
+     "team": "Texas Tech"
+    },
+    {
+     "rank": 10,
+     "team": "Iowa"
+    },
+    {
+     "rank": 11,
+     "team": "Indiana"
+    },
+    {
+     "rank": 12,
+     "team": "USC"
+    },
+    {
+     "rank": 13,
+     "team": "Alabama"
+    },
+    {
+     "rank": 14,
+     "team": "UCLA"
+    },
+    {
+     "rank": 15,
+     "team": "Oklahoma"
+    },
+    {
+     "rank": 16,
+     "team": "Arizona"
+    },
+    {
+     "rank": 17,
+     "team": "Oregon"
+    },
+    {
+     "rank": 18,
+     "team": "Houston"
+    },
+    {
+     "rank": 19,
+     "team": "Florida"
+    },
+    {
+     "rank": 20,
+     "team": "Ohio State"
+    },
+    {
+     "rank": 21,
+     "team": "Ole Miss"
+    },
+    {
+     "rank": 22,
+     "team": "Washington"
+    },
+    {
+     "rank": 23,
+     "team": "Auburn"
+    },
+    {
+     "rank": 24,
+     "team": "Kentucky"
+    },
+    {
+     "rank": 25,
+     "team": "Wisconsin"
+    }
+   ]
+  },
+  {
+   "week": 14,
    "poll": "Coaches Poll",
    "throughWeek": 14,
    "ranks": [
@@ -41428,7 +41513,7 @@
   }
  },
  "fpi": {
-  "asOf": "2026-11-29",
+  "asOf": "2026-12-01",
   "teams": [
    {
     "team": "Georgia",
