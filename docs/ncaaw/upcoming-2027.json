@@ -1,1310 +1,8 @@
 {
  "sport": "wbasketball",
  "season": 2027,
- "generated": "2026-12-02",
+ "generated": "2026-12-06",
  "upcoming": [
-  {
-   "date": "2026-12-02",
-   "home": "Army",
-   "away": "Binghamton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Auburn",
-   "away": "Stanford",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Bradley",
-   "away": "Kent State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Brown",
-   "away": "Marist",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Campbell",
-   "away": "Western Kentucky",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Canisius",
-   "away": "Buffalo",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Charleston",
-   "away": "LaGrange",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Charleston Southern",
-   "away": "Wofford",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Charlotte",
-   "away": "Kennesaw State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Cincinnati",
-   "away": "Bellarmine",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Coastal Carolina",
-   "away": "East Carolina",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Colgate",
-   "away": "Mercyhurst",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Dartmouth",
-   "away": "Siena",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Eastern Kentucky",
-   "away": "Presbyterian",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Elon",
-   "away": "App State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Florida",
-   "away": "Miami",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Fordham",
-   "away": "Davidson",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Furman",
-   "away": "High Point",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "George Washington",
-   "away": "Duquesne",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Georgetown",
-   "away": "Morgan State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Indiana",
-   "away": "Boston College",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Indiana State",
-   "away": "SIU Edwardsville",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "La Salle",
-   "away": "George Mason",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Lafayette",
-   "away": "Fairleigh Dickinson",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Little Rock",
-   "away": "Arkansas State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Loyola Chicago",
-   "away": "Richmond",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Manhattan",
-   "away": "Le Moyne",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Mercer",
-   "away": "Jacksonville State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Minnesota",
-   "away": "St. Thomas",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Morehead State",
-   "away": "Louisiana",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "NJIT",
-   "away": "Monmouth",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "New Mexico",
-   "away": "Loyola Marymount",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "New Mexico State",
-   "away": "Saint Mary's",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Niagara",
-   "away": "Cornell",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "North Carolina",
-   "away": "LSU",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "North Dakota",
-   "away": "Texas State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "North Texas",
-   "away": "Baylor",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Ohio State",
-   "away": "Akron",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Ole Miss",
-   "away": "NC State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Oregon",
-   "away": "Southern",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Pacific",
-   "away": "UC Davis",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Penn State",
-   "away": "James Madison",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Portland",
-   "away": "South Carolina State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Radford",
-   "away": "East Tennessee State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Rice",
-   "away": "Grambling",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Rider",
-   "away": "Long Island University",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Rutgers",
-   "away": "Saint Peter's",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "SMU",
-   "away": "Georgia",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Samford",
-   "away": "Stillman",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "San Diego",
-   "away": "Fresno State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "San Jos\u00e9 State",
-   "away": "Pepperdine",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Seton Hall",
-   "away": "Princeton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "South Carolina Upstate",
-   "away": "Queens University",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "South Dakota State",
-   "away": "Dakota Wesleyan",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Southern Miss",
-   "away": "West Alabama",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "St. Bonaventure",
-   "away": "Saint Louis",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Stephen F. Austin",
-   "away": "Northwestern State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Texas",
-   "away": "Louisville",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Tulsa",
-   "away": "Oklahoma Baptist",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "UCF",
-   "away": "Tulane",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "UConn",
-   "away": "UNLV",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "UMass Lowell",
-   "away": "Boston University",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "UNC Asheville",
-   "away": "Warren Wilson",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "UNC Greensboro",
-   "away": "Longwood",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "VCU",
-   "away": "Dayton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Valparaiso",
-   "away": "Western Illinois",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Vermont",
-   "away": "Stony Brook",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Wagner",
-   "away": "Iona",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "West Georgia",
-   "away": "West Florida",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Western Carolina",
-   "away": "Gardner-Webb",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Wichita State",
-   "away": "Haskell",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Wisconsin",
-   "away": "Western Michigan",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-02",
-   "home": "Wyoming",
-   "away": "Regis University",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Alabama",
-   "away": "Georgia Tech",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Alabama A&M",
-   "away": "Tuskegee",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Alcorn State",
-   "away": "Arkansas Baptist",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Arkansas",
-   "away": "Wake Forest",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Austin Peay",
-   "away": "Kansas City",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Cal Poly",
-   "away": "Cal State Northridge",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "California",
-   "away": "Texas A&M",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Cleveland State",
-   "away": "Northern Kentucky",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Columbia",
-   "away": "Old Dominion",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Coppin State",
-   "away": "Towson",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Delaware",
-   "away": "Loyola Maryland",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Denver",
-   "away": "Colorado",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Drexel",
-   "away": "Arcadia",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Duke",
-   "away": "South Carolina",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Eastern Illinois",
-   "away": "Illinois State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Eastern Washington",
-   "away": "Portland State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Florida State",
-   "away": "Missouri",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Grand Canyon",
-   "away": "Georgia State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Houston",
-   "away": "Texas Southern",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "IU Indianapolis",
-   "away": "Purdue Fort Wayne",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Idaho",
-   "away": "Northern Colorado",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Idaho State",
-   "away": "Southern Utah",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Kansas",
-   "away": "Missouri State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Kansas State",
-   "away": "Northern Iowa",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Kentucky",
-   "away": "Clemson",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "LSU New Orleans",
-   "away": "Texas A&M-Corpus Christi",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Lamar",
-   "away": "East Texas A&M",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Lehigh",
-   "away": "Fairfield",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Lipscomb",
-   "away": "Belmont",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Maryland Eastern Shore",
-   "away": "Pennsylvania",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "McNeese",
-   "away": "Incarnate Word",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Memphis",
-   "away": "TCU",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Michigan State",
-   "away": "Maine",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Middle Tennessee",
-   "away": "Southern Indiana",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Mississippi State",
-   "away": "Virginia",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Montana",
-   "away": "Northern Arizona",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Navy",
-   "away": "UMBC",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "New Hampshire",
-   "away": "Vermont State Johnson",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "New Haven",
-   "away": "Northeastern",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Nicholls",
-   "away": "UT Rio Grande Valley",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "North Dakota State",
-   "away": "Concordia (MN)",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Northern Illinois",
-   "away": "Oakland",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Robert Morris",
-   "away": "Green Bay",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "SE Louisiana",
-   "away": "Houston Christian",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Sacramento State",
-   "away": "Cal State Fullerton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Sacred Heart",
-   "away": "Central Connecticut",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Saint Joseph's",
-   "away": "Rhode Island",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Santa Clara",
-   "away": "San Diego State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Syracuse",
-   "away": "Oklahoma",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Tennessee Tech",
-   "away": "Marshall",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "UC Riverside",
-   "away": "UC Irvine",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "UC San Diego",
-   "away": "California Baptist",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "UC Santa Barbara",
-   "away": "Cal State Bakersfield",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "UL Monroe",
-   "away": "Mississippi Valley State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "UNC Wilmington",
-   "away": "Bowling Green",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Utah Valley",
-   "away": "Long Beach State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Vanderbilt",
-   "away": "Notre Dame",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Villanova",
-   "away": "DePaul",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Virginia Tech",
-   "away": "Tennessee",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Weber State",
-   "away": "Utah Tech",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "West Virginia",
-   "away": "Mount St. Mary's",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "William & Mary",
-   "away": "American University",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Winthrop",
-   "away": "Chicago State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Wright State",
-   "away": "Detroit Mercy",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-03",
-   "home": "Youngstown State",
-   "away": "Milwaukee",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Butler",
-   "away": "Seton Hall",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Cincinnati",
-   "away": "Ball State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Gonzaga",
-   "away": "Yale",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Howard",
-   "away": "Hampton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Lindenwood",
-   "away": "South Dakota",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "North Florida",
-   "away": "South Alabama",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Omaha",
-   "away": "Stephen F. Austin",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Prairie View A&M",
-   "away": "Hofstra",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "San Francisco",
-   "away": "Boise State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "South Florida",
-   "away": "Morgan State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "St. John's",
-   "away": "Providence",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Tarleton State",
-   "away": "Schreiner",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "West Virginia",
-   "away": "Harvard",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-04",
-   "home": "Xavier",
-   "away": "Marquette",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Air Force",
-   "away": "Army",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Austin Peay",
-   "away": "UIC",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Binghamton",
-   "away": "Massachusetts",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Boston University",
-   "away": "UNLV",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Bradley",
-   "away": "Western Illinois",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Brown",
-   "away": "George Washington",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Cal Poly",
-   "away": "UC Santa Barbara",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Cal State Northridge",
-   "away": "Cal State Bakersfield",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Charleston Southern",
-   "away": "Chattanooga",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Colorado State",
-   "away": "Southern",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Creighton",
-   "away": "Drake",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Dartmouth",
-   "away": "Iona",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Eastern Washington",
-   "away": "Northern Colorado",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Florida International",
-   "away": "Florida Atlantic",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Fordham",
-   "away": "Central Connecticut",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Fresno State",
-   "away": "Saint Mary's",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "High Point",
-   "away": "North Carolina Central",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Idaho",
-   "away": "Portland State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Idaho State",
-   "away": "Utah Tech",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Iowa",
-   "away": "Nebraska",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "James Madison",
-   "away": "Bucknell",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "LSU New Orleans",
-   "away": "UT Rio Grande Valley",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Liberty",
-   "away": "George Mason",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Little Rock",
-   "away": "Jacksonville",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Long Beach State",
-   "away": "Cal State Fullerton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Longwood",
-   "away": "Furman",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Manhattan",
-   "away": "NJIT",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Marist",
-   "away": "St. Bonaventure",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Maryland",
-   "away": "UConn",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "McNeese",
-   "away": "Houston Christian",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Mississippi Valley State",
-   "away": "Mercer",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Montana State",
-   "away": "Northern Arizona",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Murray State",
-   "away": "SIU Edwardsville",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "New Mexico",
-   "away": "Arizona",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "New Mexico State",
-   "away": "UTEP",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Nicholls",
-   "away": "Texas A&M-Corpus Christi",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Northwestern",
-   "away": "Indiana",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Ohio",
-   "away": "Radford",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Oklahoma",
-   "away": "Michigan",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Oregon State",
-   "away": "BYU",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Presbyterian",
-   "away": "Western Carolina",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Rice",
-   "away": "Princeton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Robert Morris",
-   "away": "Milwaukee",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Rutgers",
-   "away": "Ohio State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "SE Louisiana",
-   "away": "Incarnate Word",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Sacramento State",
-   "away": "Utah Valley",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Saint Louis",
-   "away": "Arkansas-Pine Bluff",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "San Diego",
-   "away": "Grambling",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Seattle U",
-   "away": "North Texas",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Siena",
-   "away": "UAlbany",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "South Carolina State",
-   "away": "UNC Asheville",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "South Carolina Upstate",
-   "away": "Samford",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Stonehill",
-   "away": "UMass Lowell",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Troy",
-   "away": "Alabama State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Tulsa",
-   "away": "Oral Roberts",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "UC Riverside",
-   "away": "California Baptist",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "UC San Diego",
-   "away": "UC Irvine",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "UT Martin",
-   "away": "North Alabama",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Utah State",
-   "away": "San Jos\u00e9 State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Washington",
-   "away": "USC",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Washington State",
-   "away": "Portland",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Weber State",
-   "away": "Southern Utah",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Winthrop",
-   "away": "Wofford",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Wisconsin",
-   "away": "Illinois",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-05",
-   "home": "Youngstown State",
-   "away": "Green Bay",
-   "tbd": false
-  },
   {
    "date": "2026-12-06",
    "home": "Akron",
@@ -1500,7 +198,7 @@
   {
    "date": "2026-12-06",
    "home": "La Salle",
-   "away": "Saint Joseph's",
+   "away": "Drexel",
    "tbd": false
   },
   {
@@ -1643,6 +341,12 @@
   },
   {
    "date": "2026-12-06",
+   "home": "Pennsylvania",
+   "away": "Temple",
+   "tbd": false
+  },
+  {
+   "date": "2026-12-06",
    "home": "Pepperdine",
    "away": "Boise State",
    "tbd": false
@@ -1699,12 +403,6 @@
    "date": "2026-12-06",
    "home": "Syracuse",
    "away": "SMU",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-06",
-   "home": "Temple",
-   "away": "Pennsylvania",
    "tbd": false
   },
   {
@@ -1776,7 +474,7 @@
   {
    "date": "2026-12-06",
    "home": "Villanova",
-   "away": "Drexel",
+   "away": "Saint Joseph's",
    "tbd": false
   },
   {
@@ -3955,6 +2653,12 @@
    "date": "2026-12-16",
    "home": "Washington State",
    "away": "UNLV",
+   "tbd": false
+  },
+  {
+   "date": "2026-12-16",
+   "home": "West Georgia",
+   "away": "LaGrange",
    "tbd": false
   },
   {
@@ -8321,12 +7025,6 @@
   },
   {
    "date": "2027-01-05",
-   "home": "UT Arlington",
-   "away": "Abilene Christian",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-05",
    "home": "Wofford",
    "away": "Tennessee Tech",
    "tbd": false
@@ -8347,6 +7045,12 @@
    "date": "2027-01-06",
    "home": "Arizona State",
    "away": "Iowa State",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-06",
+   "home": "Austin Peay",
+   "away": "Eastern Kentucky",
    "tbd": false
   },
   {
@@ -8389,12 +7093,6 @@
    "date": "2027-01-06",
    "home": "Coastal Carolina",
    "away": "Troy",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-06",
-   "home": "Eastern Kentucky",
-   "away": "Austin Peay",
    "tbd": false
   },
   {
@@ -8593,6 +7291,12 @@
    "date": "2027-01-06",
    "home": "UNC Asheville",
    "away": "Charleston Southern",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-06",
+   "home": "UT Arlington",
+   "away": "Abilene Christian",
    "tbd": false
   },
   {
@@ -9263,12 +7967,6 @@
   },
   {
    "date": "2027-01-08",
-   "home": "Saint Mary's",
-   "away": "Pepperdine",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-08",
    "home": "Sam Houston",
    "away": "Middle Tennessee",
    "tbd": false
@@ -9787,6 +8485,12 @@
    "date": "2027-01-09",
    "home": "Sacramento State",
    "away": "UC San Diego",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-09",
+   "home": "Saint Mary's",
+   "away": "Pepperdine",
    "tbd": false
   },
   {
@@ -11231,12 +9935,6 @@
   },
   {
    "date": "2027-01-15",
-   "home": "Saint Louis",
-   "away": "Duquesne",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-15",
    "home": "Saint Mary's",
    "away": "Seattle U",
    "tbd": false
@@ -11815,6 +10513,12 @@
    "date": "2027-01-16",
    "home": "Sacred Heart",
    "away": "Iona",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-16",
+   "home": "Saint Louis",
+   "away": "Duquesne",
    "tbd": false
   },
   {
@@ -13307,12 +12011,6 @@
   },
   {
    "date": "2027-01-22",
-   "home": "Saint Mary's",
-   "away": "Denver",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-22",
    "home": "Stonehill",
    "away": "Chicago State",
    "tbd": false
@@ -13861,6 +12559,12 @@
    "date": "2027-01-23",
    "home": "Saint Louis",
    "away": "George Washington",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-23",
+   "home": "Saint Mary's",
+   "away": "Denver",
    "tbd": false
   },
   {
@@ -14789,12 +13493,6 @@
   },
   {
    "date": "2027-01-28",
-   "home": "Cornell",
-   "away": "Princeton",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-28",
    "home": "Denver",
    "away": "Seattle U",
    "tbd": false
@@ -15312,7 +14010,7 @@
   {
    "date": "2027-01-29",
    "home": "Cornell",
-   "away": "Pennsylvania",
+   "away": "Princeton",
    "tbd": false
   },
   {
@@ -15325,12 +14023,6 @@
    "date": "2027-01-29",
    "home": "Indiana State",
    "away": "UIC",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-29",
-   "home": "Murray State",
-   "away": "Belmont",
    "tbd": false
   },
   {
@@ -15499,6 +14191,12 @@
    "date": "2027-01-30",
    "home": "Coastal Carolina",
    "away": "South Alabama",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-30",
+   "home": "Cornell",
+   "away": "Pennsylvania",
    "tbd": false
   },
   {
@@ -15715,6 +14413,12 @@
    "date": "2027-01-30",
    "home": "Mount St. Mary's",
    "away": "Fairfield",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-30",
+   "home": "Murray State",
+   "away": "Belmont",
    "tbd": false
   },
   {
