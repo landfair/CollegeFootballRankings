@@ -33597,6 +33597,327 @@
      "team": "Auburn"
     }
    ]
+  },
+  {
+   "week": 15,
+   "poll": "AP Top 25",
+   "throughWeek": 15,
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "Georgia"
+    },
+    {
+     "rank": 2,
+     "team": "Utah"
+    },
+    {
+     "rank": 3,
+     "team": "Notre Dame"
+    },
+    {
+     "rank": 4,
+     "team": "Wake Forest"
+    },
+    {
+     "rank": 5,
+     "team": "Texas"
+    },
+    {
+     "rank": 6,
+     "team": "Miami"
+    },
+    {
+     "rank": 7,
+     "team": "Tennessee"
+    },
+    {
+     "rank": 8,
+     "team": "Indiana"
+    },
+    {
+     "rank": 9,
+     "team": "Texas Tech"
+    },
+    {
+     "rank": 10,
+     "team": "BYU"
+    },
+    {
+     "rank": 11,
+     "team": "Iowa"
+    },
+    {
+     "rank": 12,
+     "team": "USC"
+    },
+    {
+     "rank": 13,
+     "team": "Alabama"
+    },
+    {
+     "rank": 14,
+     "team": "Arizona"
+    },
+    {
+     "rank": 15,
+     "team": "UCLA"
+    },
+    {
+     "rank": 16,
+     "team": "Houston"
+    },
+    {
+     "rank": 17,
+     "team": "Oklahoma"
+    },
+    {
+     "rank": 18,
+     "team": "Florida"
+    },
+    {
+     "rank": 19,
+     "team": "Washington"
+    },
+    {
+     "rank": 20,
+     "team": "Oregon"
+    },
+    {
+     "rank": 21,
+     "team": "Boise State"
+    },
+    {
+     "rank": 22,
+     "team": "Ohio State"
+    },
+    {
+     "rank": 23,
+     "team": "Auburn"
+    },
+    {
+     "rank": 24,
+     "team": "Ole Miss"
+    },
+    {
+     "rank": 25,
+     "team": "New Mexico"
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "poll": "CFP Rankings",
+   "throughWeek": 15,
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "Georgia"
+    },
+    {
+     "rank": 2,
+     "team": "Utah"
+    },
+    {
+     "rank": 3,
+     "team": "Notre Dame"
+    },
+    {
+     "rank": 4,
+     "team": "Wake Forest"
+    },
+    {
+     "rank": 5,
+     "team": "Texas"
+    },
+    {
+     "rank": 6,
+     "team": "Tennessee"
+    },
+    {
+     "rank": 7,
+     "team": "Miami"
+    },
+    {
+     "rank": 8,
+     "team": "BYU"
+    },
+    {
+     "rank": 9,
+     "team": "Indiana"
+    },
+    {
+     "rank": 10,
+     "team": "Texas Tech"
+    },
+    {
+     "rank": 11,
+     "team": "Iowa"
+    },
+    {
+     "rank": 12,
+     "team": "USC"
+    },
+    {
+     "rank": 13,
+     "team": "Alabama"
+    },
+    {
+     "rank": 14,
+     "team": "Oklahoma"
+    },
+    {
+     "rank": 15,
+     "team": "UCLA"
+    },
+    {
+     "rank": 16,
+     "team": "Arizona"
+    },
+    {
+     "rank": 17,
+     "team": "Oregon"
+    },
+    {
+     "rank": 18,
+     "team": "Houston"
+    },
+    {
+     "rank": 19,
+     "team": "Florida"
+    },
+    {
+     "rank": 20,
+     "team": "Ohio State"
+    },
+    {
+     "rank": 21,
+     "team": "Ole Miss"
+    },
+    {
+     "rank": 22,
+     "team": "Washington"
+    },
+    {
+     "rank": 23,
+     "team": "Auburn"
+    },
+    {
+     "rank": 24,
+     "team": "Kentucky"
+    },
+    {
+     "rank": 25,
+     "team": "Wisconsin"
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "poll": "Coaches Poll",
+   "throughWeek": 15,
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "Georgia"
+    },
+    {
+     "rank": 2,
+     "team": "Utah"
+    },
+    {
+     "rank": 3,
+     "team": "Notre Dame"
+    },
+    {
+     "rank": 4,
+     "team": "Wake Forest"
+    },
+    {
+     "rank": 5,
+     "team": "Tennessee"
+    },
+    {
+     "rank": 6,
+     "team": "Miami"
+    },
+    {
+     "rank": 7,
+     "team": "Indiana"
+    },
+    {
+     "rank": 8,
+     "team": "Texas"
+    },
+    {
+     "rank": 9,
+     "team": "Texas Tech"
+    },
+    {
+     "rank": 10,
+     "team": "BYU"
+    },
+    {
+     "rank": 11,
+     "team": "Iowa"
+    },
+    {
+     "rank": 12,
+     "team": "USC"
+    },
+    {
+     "rank": 13,
+     "team": "Alabama"
+    },
+    {
+     "rank": 14,
+     "team": "UCLA"
+    },
+    {
+     "rank": 15,
+     "team": "Arizona"
+    },
+    {
+     "rank": 16,
+     "team": "Houston"
+    },
+    {
+     "rank": 17,
+     "team": "Ole Miss"
+    },
+    {
+     "rank": 18,
+     "team": "Oklahoma"
+    },
+    {
+     "rank": 19,
+     "team": "Florida"
+    },
+    {
+     "rank": 20,
+     "team": "Oregon"
+    },
+    {
+     "rank": 21,
+     "team": "Washington"
+    },
+    {
+     "rank": 22,
+     "team": "Ohio State"
+    },
+    {
+     "rank": 23,
+     "team": "Boise State"
+    },
+    {
+     "rank": 24,
+     "team": "Kentucky"
+    },
+    {
+     "rank": 25,
+     "team": "Auburn"
+    }
+   ]
   }
  ],
  "teamStats": {
