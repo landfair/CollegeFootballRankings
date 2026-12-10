@@ -84,6 +84,10 @@
   .mv{text-align:right;font-family:var(--mono);font-size:11.5px;width:3.4em;
     white-space:nowrap;letter-spacing:-.02em}
   .rk{text-align:right;font-family:var(--mono);color:var(--muted);width:3.5em}
+  /* The gated place is the one the table opens on, so it reads as the primary
+     number and the full-order # beside it as the reference it is. */
+  td.rk.gr{color:var(--fg);font-weight:600}
+  tr.gated td.rk.gr{color:var(--muted);font-weight:400}
   .tm{font-weight:600}
   .cf{color:var(--muted);font-size:12.5px}
   .nr{color:var(--muted)}
@@ -616,7 +620,7 @@ them feeds the ranking.</p>
       Michigan, 13&#8209;0 and national champions, because the three ranked teams
       they beat fall first. It stays off until week&nbsp;8, needing
       cross&#8209;conference results to work, and it never changes a rating or an
-      order; it only decides who is struck through.</p>
+      order; it only decides who is struck through. The table opens sorted on the Gate column &mdash; the gated order, counting 1, 2, 3 past the teams struck through &mdash; while the <b>#</b> column keeps the full-field place that Best&nbsp;win, Worst&nbsp;loss, the averages and the poll comparisons all refer to. Sort by <b>#</b> for the ungated order.</p>
       <p class="now" id="gatelbl"></p>
     </div>
 
@@ -676,7 +680,7 @@ them feeds the ranking.</p>
   beating, and that team must qualify too &mdash; the rule is applied over and over
   until the set stops changing. It needs enough cross&#8209;conference play to work,
   so it stays off until week&nbsp;8 and tightens as the season fills in. It never
-  changes a rating or an order; it only decides who is struck through.</p>
+  changes a rating or an order; it only decides who is struck through. The table opens sorted on the Gate column &mdash; the gated order, counting 1, 2, 3 past the teams struck through &mdash; while the <b>#</b> column keeps the full-field place that Best&nbsp;win, Worst&nbsp;loss, the averages and the poll comparisons all refer to. Sort by <b>#</b> for the ungated order.</p>
   <p><a href="about.html">Fuller explanation, and what this cannot do &rarr;</a></p>
   </div>
 </dialog>
@@ -832,7 +836,12 @@ function soonInfo(R){
   };
   return {order,tip};
 }
-let sortKey='rank', sortAsc=true;
+/* Opens on the gated order: the question the ranking is usually being asked is
+   who belongs, and the gate is how it answers. A team the gate excludes has a
+   blank Gate cell and sorts to the bottom of this key (see cmp below), still
+   carrying its full-order # so nothing is hidden -- only moved. Sort by # for
+   the ungated order, which is one click on that header. */
+let sortKey='grank', sortAsc=true;
 /* The two scoring modes are two different populations to place a game in, so
    each needs its own engine. Both are kept once built — flipping between them
    on the same season is the point of the setting. */
@@ -1074,15 +1083,24 @@ function renderList(){
   $('wkv').textContent=isCombined()?weekName(h):h;
   /* The gate strikes a team through rather than dropping its row. Dropped rows
      left the # column running 1, 2, 3, 5, 8 with nothing to say what had fallen
-     out, and renumbering the survivors would have been worse: Best win, Worst
+     out, and RENUMBERING the # column would have been worse: Best win, Worst
      loss, the two averages, vs AP, vs Coaches and the team pages all name places in the
-     full order, so a renumbered table would have Best win #14 pointing at
+     full order, so a renumbered # would have Best win #14 pointing at
      whoever sat 14th after the cut, or at a team not in the table at all. So
      the table runs the full order down to the SHOW-th team that qualifies,
      every place filled, and an excluded team sits where it stands, struck
-     through. */
+     through.
+
+     The gated place is carried as its OWN column instead, which costs a second
+     number but keeps every reference above pointing where it always did. The
+     table opens sorted on it, so the default reading is the gated order while
+     the full order stays one click away on the # header. */
   const out=new Set(gated.all.map(r=>r.team));
   for(const r of gated.kept) out.delete(r.team);
+  /* Gated places, assigned over gated.kept in the order the gate returned it,
+     which is already the ranking order. Built here rather than in applyGate so
+     the engine keeps returning one order and the page decides how to number it. */
+  const GR=new Map(gated.kept.map((r,i)=>[r.team,i+1]));
   const kept=gated.kept.slice(0,SHOW);
   const last=kept.length?kept[kept.length-1].rank:0;
   const shown=gated.all.filter(r=>r.rank<=last);
@@ -1245,6 +1263,18 @@ function renderList(){
   const COLS=[
     {k:'move',  h:'+/\u2212',   cls:'mv',  lowBest:false, v:mv,
      tip:'Places gained since the previous week, on the same ranking this page is showing: green is a climb, red a fall. It compares the place in the # column, before the victors gate, so a team never appears to move because the gate changed shape around it. A dash means there is nothing to compare — the first week of a season, or a team that had not yet played a game the chosen field scores.'},
+    /* The gated place: 1..N over the teams that cleared the gate, blank for a
+       team that did not. It is a SECOND number on purpose. Every place-valued
+       column here -- Best win, Worst loss, Avg win, Avg loss, vs AP, vs
+       Coaches, and every team page -- names a place in the FULL order, so
+       renumbering the survivors in the # column would leave "Best win #14"
+       pointing at whoever happened to sit 14th after the cut, or at a team
+       struck through and not in the table at all. Carrying both keeps the
+       references honest: Gate answers "where does this team stand among those
+       that qualify", # answers "where does it stand in the field", and nothing
+       downstream has to be rewritten to mean something new. */
+    {k:'grank', h:'Gate',       cls:'rk',  lowBest:true,  v:r=>GR.get(r.team)??null,
+     tip:'Place among the teams that cleared the victors gate, counting 1, 2, 3 with the struck-through teams skipped. Blank for a team the gate excludes. Every other place on this row — the # column, Best win, Worst loss, the two averages, the poll comparisons — is a place in the FULL field, gate or no gate, so the two numbers answer different questions and are meant to be read as two.'},
     {k:'rank',  h:'#',          cls:'rk',  lowBest:true,  v:r=>r.rank},
     {k:'team',  h:'Team',       cls:'',    lowBest:true,  v:r=>r.team, text:true},
     {k:'conf',  h:'Conference', cls:'cf',  lowBest:true,  v:r=>r.conference||'', text:true},
@@ -1382,7 +1412,9 @@ function renderList(){
     const a=apR.get(r.team)??null, c=coR.get(r.team)??null;
     const f=cf?(cfR.get(r.team)??null):null;
     const x=out.has(r.team);
-    html+=`<tr${x?' class="gated"':''}>${moveCell(r)}<td class="rk">${r.rank}</td>`+
+    html+=`<tr${x?' class="gated"':''}>${moveCell(r)}`+
+      `<td class="rk gr">${GR.has(r.team)?GR.get(r.team):'\u2013'}</td>`+
+      `<td class="rk">${r.rank}</td>`+
       `<td><button class="tm" data-t="${esc(r.team)}"`+
       (x?` title="${esc(gtip)}" aria-label="${esc(r.team)}, excluded by the victors gate"`:'')+
       `>${logo(r.team)}${esc(r.team)}</button></td>`+
