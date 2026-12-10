@@ -644,7 +644,23 @@ export const LEVEL=(a,b)=>Math.abs(a-b)<=EPS;
 export const byRating=(a,b)=>
   LEVEL(a.key,b.key) ? a.team.localeCompare(b.team) : b.key-a.key;
 
-export function applyGate(eng,rows,mode,N,horizon){
+/* `sos` is an optional second route through the gate: {rank, limit}, where
+   rank is a Map of team -> strength-of-schedule place and limit is the deepest
+   place that still qualifies. A team survives if it passes the victors test OR
+   its schedule was inside the limit -- an OR, not an AND, because the two
+   tests fail on opposite kinds of team. The victors test condemns a good team
+   that happened not to beat anyone ranked (2019 Clemson, 2019 Alabama, 2023
+   Oregon all fell to the old top-25 tier); the schedule test condemns a team
+   that padded. Requiring both would compound the two errors instead of letting
+   each cover the other's blind spot.
+
+   Measured over 2014-2026 at selection week, against the final AP, Coaches and
+   committee top 25s: one pass over 25 scored F1 74.5, WORSE than no gate at
+   all (86.2), because it struck through real teams. One pass over 40 is 86.2 --
+   by then the victors test is inert at the top. Adding the schedule rescue at
+   125 reaches 87.4, better in 5 seasons, worse in 1, unchanged in 7, and it
+   admits the complete CFP playoff field in all thirteen. */
+export function applyGate(eng,rows,mode,N,horizon,sos=null){
   const rankOf=new Map(rows.map(r=>[r.team,r.rank]));
   /* The engine holds the whole season, so wins after the chosen week have to be
      filtered out here or the gate would judge a team on games not yet played. */
@@ -696,13 +712,21 @@ export function applyGate(eng,rows,mode,N,horizon){
             worstLoss:ln?(nr?UNRANKED:worst):null,worstLossNR:ln?nr:false,
             worstLossTeam:ln?(nr?nt:wt):null};
   });
+  /* The schedule rescue. Read once here so both modes share it and a caller
+     that passes nothing keeps the old behaviour exactly. */
+  const spared=t=>{
+    if(!sos||!sos.rank) return false;
+    const k=sos.rank.get(t);
+    return k!=null&&k<=sos.limit;
+  };
   if(mode==='off') return {kept:all,all,passes:0};
-  if(mode==='one') return {kept:all.filter(r=>r.bestWin<=N),all,passes:1};
+  if(mode==='one')
+    return {kept:all.filter(r=>r.bestWin<=N||spared(r.team)),all,passes:1};
   let live=new Set(all.map(r=>r.team)),passes=0;
   for(;;){
     passes++;
     const next=new Set([...live].filter(t=>
-      winsOf(t).some(o=>live.has(o)&&(rankOf.get(o)??Infinity)<=N)));
+      spared(t)||winsOf(t).some(o=>live.has(o)&&(rankOf.get(o)??Infinity)<=N)));
     if(next.size===live.size){ live=next; break; }
     live=next;
     if(passes>200||!live.size) break;

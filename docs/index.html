@@ -622,12 +622,19 @@ them feeds the ranking.</p>
       <p>To qualify you must have beaten somebody worth beating; a team that has
       not is struck through where it stands. Through the middle of the season the
       team you beat must qualify too, the rule repeating until
-      the set stops changing. From week&nbsp;15 it narrows to the top&nbsp;25 and
-      stops repeating: at that point the question is who belongs in the playoff
-      conversation, and the answer is whoever beat somebody already in it. Run to
+      the set stops changing. From week&nbsp;15 it stops repeating and asks
+      who belongs in the playoff conversation: a win over the top&nbsp;40, <i>or</i>
+      a strength of schedule inside&nbsp;#125 &mdash; either is enough. Run to
       convergence over so tight a tier the rule eats itself &mdash; it drops 2023
       Michigan, 13&#8209;0 and national champions, because the three ranked teams
-      they beat fall first. It stays off until week&nbsp;8, needing
+      they beat fall first. The tier was the top&nbsp;25 alone, and measured
+      badly: over 2014&ndash;2026 it struck 66 teams the voters ranked to catch 21
+      it should have, scoring worse than no gate at all. The two tests fail on
+      opposite kinds of team &mdash; one condemns a good side that happened to
+      beat nobody ranked, the other a side that padded &mdash; so passing either
+      is the rule, and 125 is where the evidence turns: a top&#8209;25 team with a
+      schedule inside&nbsp;120 was ranked by the voters 90&ndash;97% of the time,
+      against 64% past&nbsp;140. It stays off until week&nbsp;8, needing
       cross&#8209;conference results to work, and it never changes a rating or an
       order; it only decides who is struck through. The table opens sorted on the Gate column &mdash; the gated order, counting 1, 2, 3 past the teams struck through &mdash; while the <b>#</b> column keeps the full-field place that Best&nbsp;win, Worst&nbsp;loss, the averages and the poll comparisons all refer to. Sort by <b>#</b> for the ungated order.</p>
       <p class="now" id="gatelbl"></p>
@@ -688,8 +695,11 @@ them feeds the ranking.</p>
   <p><b>The victors gate.</b> To qualify you must have beaten somebody worth
   beating, and that team must qualify too &mdash; the rule is applied over and over
   until the set stops changing. It needs enough cross&#8209;conference play to work,
-  so it stays off until week&nbsp;8 and tightens as the season fills in. It never
-  changes a rating or an order; it only decides who is struck through. The table opens sorted on the Gate column &mdash; the gated order, counting 1, 2, 3 past the teams struck through &mdash; while the <b>#</b> column keeps the full-field place that Best&nbsp;win, Worst&nbsp;loss, the averages and the poll comparisons all refer to. Sort by <b>#</b> for the ungated order.</p>
+  so it stays off until week&nbsp;8 and tightens as the season fills in. From
+  week&nbsp;15 it stops repeating and admits a second route: a win over the
+  top&nbsp;40 <i>or</i> a strength of schedule inside&nbsp;#125, either being
+  enough. The two tests fail on opposite kinds of team, so passing either is the
+  rule rather than both. It never changes a rating or an order; it only decides who is struck through. The table opens sorted on the Gate column &mdash; the gated order, counting 1, 2, 3 past the teams struck through &mdash; while the <b>#</b> column keeps the full-field place that Best&nbsp;win, Worst&nbsp;loss, the averages and the poll comparisons all refer to. Sort by <b>#</b> for the ungated order.</p>
   <p><a href="about.html">Fuller explanation, and what this cannot do &rarr;</a></p>
   </div>
 </dialog>
@@ -716,7 +726,7 @@ import {WIN, esc, ingest, engine, rank, applyGate, pollAt,
         agreement, revision, sparkHTML, weighted,
         rankHistory, rankChart,
         backtest, mcnemar, lookback, schedule, split, remaining,
-        corrPct} from './engine.js?v=d677ddadc845';
+        corrPct} from './engine.js?v=49a3c56f1cd5';
 
 const SHOW=100;
 
@@ -738,8 +748,34 @@ const GATE_SCHEDULE=[
      Michigan, who went 13-0, beat the teams ranked 6th, 10th and 18th, and won the
      national title: all three victims fall first, so Michigan's qualifying wins
      vanish under it. It leaves seven teams, five of them Big 12 sides who beat
-     each other. One pass asks the same question and answers it honestly. */
-  {from:15,mode:'one',   n:25},
+     each other. One pass asks the same question and answers it honestly.
+
+     The tier was 25, and measured badly. Scored over 2014-2026 at selection
+     week against the final AP, Coaches and committee top 25s, one pass over 25
+     came out at F1 74.5 -- WORSE than no gate at all, 86.2 -- because it struck
+     real teams: 2019 Clemson and Alabama, 2023 Oregon, 2015 Georgia. Across the
+     thirteen seasons it struck 66 teams the voters ranked to catch 21 it should.
+
+     Over 40 the victors test alone scores 86.2, exactly the no-gate figure: by
+     that depth everyone in a top 25 has beaten somebody in the top 40, so it is
+     inert where it matters. The schedule rescue is what makes it bite again. A
+     team survives on EITHER test, not both, because the two fail on opposite
+     kinds of team -- the victors test condemns a good side that happened to beat
+     nobody ranked, the schedule test condemns one that padded. Requiring both
+     would compound the two errors rather than let each cover the other's blind
+     spot.
+
+     125 is where the evidence turns. Of this ranking's top-25 teams across the
+     thirteen seasons, those with a schedule inside 120 were ranked by the voters
+     90-97% of the time, flat across every band. Past that it falls away: 79% in
+     121-140, 64% in 141-170, 62% deeper still. Tightening the rescue does not
+     catch more padding, it only withdraws protection -- at 100 it strikes five
+     more teams the voters ranked (Nebraska '14, Memphis '17, Utah '19, Oklahoma
+     '21, Arizona '26) to catch one more pretender. At 125 the pair scores F1
+     87.4, better in 5 seasons and worse in 1, strikes 9 padders against 8 real
+     teams, admits the complete playoff field in all thirteen seasons, and still
+     strikes 2026 UTSA, whom the committee left unranked entirely. */
+  {from:15,mode:'one',   n:40, sos:125},
   {from:10,mode:'stable',n:75},
   {from:8, mode:'stable',n:100},
   {from:1, mode:'off',   n:100},
@@ -905,6 +941,16 @@ async function load(year){
   YEAR=year; useScoring();
 }
 
+/* SOS as a place, from the same schedule() map the SOS column reads. Ties keep
+   the order schedule() produced; the gate only asks whether a place is inside a
+   limit, so a tie at the boundary falls the same way for both teams either way. */
+function sosPlaces(S){
+  const ord=[...S.entries()].sort((a,b)=>b[1].sos-a[1].sos);
+  const m=new Map();
+  ord.forEach(([t],i)=>m.set(t,i+1));
+  return m;
+}
+
 /* Automatic follows GATE_SCHEDULE; anything else is the reader overriding it. */
 function current(){
   const h=+$('wk').value;
@@ -937,8 +983,14 @@ function current(){
                           : weighted(ENG,SEASON,h-1,{mode:wm}).rows)
         .map(r=>[r.team,r.rank]))
     : null;
-  return {h,g,rows,W,prev,S:schedule(ENG,h,rows),P:split(ENG,h,W),
-          gated:applyGate(ENG,rows,g.mode,g.n,h)};
+  const S=schedule(ENG,h,rows);
+  /* The schedule rescue reads the SAME figure the SOS column prints: places
+     over the mean opponent rating from schedule(), so a reader can check the
+     gate's reasoning against the number on the row. Built only when the tier
+     asks for one. */
+  const sosGate=g.sos?{limit:g.sos,rank:sosPlaces(S)}:null;
+  return {h,g,rows,W,prev,S,P:split(ENG,h,W),
+          gated:applyGate(ENG,rows,g.mode,g.n,h,sosGate)};
 }
 
 /* Three views share the page: the table, one team, and one bucket's slate.
@@ -1130,7 +1182,8 @@ function renderList(){
   const FP=(atEnd&&SEASON.fpi)?SEASON.fpi.byTeam:null;
   const fp=t=>FP?(FP.get(t)||null):null;
   const how = g.mode==='off' ? '<b>off</b>'
-    : '<b>top '+g.n+'</b>, '+(g.mode==='one'?'one pass':'self\u2011consistent');
+    : '<b>top '+g.n+'</b>, '+(g.mode==='one'?'one pass':'self\u2011consistent')
+      +(g.sos?' — or a schedule inside <b>#'+g.sos+'</b>':'');
   $('gatelbl').innerHTML = g.auto
     ? how+(g.mode==='off'?' until week '+GATE_STARTS+(isCombined()?' of a season':''):'')+' <span class="nr">(automatic)</span>'
     : how+' <span class="nr">(manual)</span>';
@@ -1416,7 +1469,9 @@ function renderList(){
   /* Strikethrough alone is not read out, so the button carries the reason as a
      label for a screen reader and a tooltip for everyone else. */
   const gtip='Excluded by the victors gate: no win over a team inside the top '+g.n+
-    (g.mode==='stable'?' that also qualifies':'')+'. Its rating and place are '+
+    (g.mode==='stable'?' that also qualifies':'')+
+    (g.sos?', and a strength of schedule outside #'+g.sos+' — either would have '+
+      'been enough to qualify':'')+'. Its rating and place are '+
     'unchanged, and its games still count for everyone else.';
   for(const r of sorted){
     const a=apR.get(r.team)??null, c=coR.get(r.team)??null;
@@ -1495,7 +1550,7 @@ const wifGames=(keys,h)=>SEASON.games.filter(gm=>gm.week<=h&&keys.has(gkey(gm)))
   .sort((a,b)=>a.week-b.week);
 function hypothetical(h,g,games){
   const keys=new Set(games.map(gkey)), wm=$('wmode').value;
-  const ck=[YEAR,ENG.scoring,ENG.pool,wm,h,g.mode,g.n,
+  const ck=[YEAR,ENG.scoring,ENG.pool,wm,h,g.mode,g.n,g.sos||0,
             [...keys].sort().join('\u0001')].join('\u0002');
   const hit=WIFCACHE.get(ck); if(hit) return hit;
   const s2={...SEASON,games:SEASON.games.map(gm=>keys.has(gkey(gm))
@@ -1503,7 +1558,11 @@ function hypothetical(h,g,games){
   const e2=engine(s2,{scoring:ENG.scoring,pool:ENG.pool});
   const W2=wm==='off'?null:weighted(e2,s2,h,{mode:wm});
   const rows=W2?W2.rows:rank(e2,s2,h);
-  const out={rows,gated:applyGate(e2,rows,g.mode,g.n,h)};
+  /* The rescue is recomputed on the flipped season: its ratings differ, so
+     reusing the real season's schedule places would judge a hypothetical
+     against a strength it no longer has. */
+  const sg2=g.sos?{limit:g.sos,rank:sosPlaces(schedule(e2,h,rows))}:null;
+  const out={rows,gated:applyGate(e2,rows,g.mode,g.n,h,sg2)};
   if(WIFCACHE.size>=40) WIFCACHE.clear();
   WIFCACHE.set(ck,out);
   return out;
@@ -1739,7 +1798,9 @@ function renderTeam(team){
     '</div>';
   if(g.mode!=='off'&&!inGate)
     html+='<p class="status">Struck through at this week: the victors gate requires a win over a '+
-      'team inside the top '+g.n+(g.mode==='stable'?' that also qualifies':'')+'. Its rating and '+
+      'team inside the top '+g.n+(g.mode==='stable'?' that also qualifies':'')+
+      (g.sos?', or a strength of schedule inside #'+g.sos+'; this team has neither'
+            :'')+'. Its rating and '+
       'place are unchanged, and every game below still counts for everyone else.</p>';
   /* Where this team stood after each week, with the two polls for scale.
      Recomputed at every horizon, which is affordable for a football season and
@@ -3700,7 +3761,8 @@ function pollFrames(p){
        the week the plot was opened on: its tier changes with the schedule, so a
        fixed set would ring the wrong teams in every earlier frame. */
     const cfg=gateFor(w);
-    const gx=applyGate(ENG,rows,cfg.mode,cfg.n,w);
+    const sgw=cfg.sos?{limit:cfg.sos,rank:sosPlaces(schedule(ENG,w,rows))}:null;
+    const gx=applyGate(ENG,rows,cfg.mode,cfg.n,w,sgw);
     const kept=new Set(gx.kept.map(r=>r.team));
     const ex=new Set(gx.all.filter(r=>!kept.has(r.team)).map(r=>r.team));
     if(a) out.push({w,tw:poll.throughWeek,rho:a.rho,pairs:pollPairs(poll.ranks,mine,ex),
