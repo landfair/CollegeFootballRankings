@@ -502,6 +502,15 @@
      far, and round the one under the pointer. */
   .cscat svg circle.pt.lg{fill:none;stroke:none}
   .cscat svg circle.pt.lg.far{stroke:var(--mark);stroke-width:1.4;stroke-opacity:.85}
+  /* Struck through by the victors gate. Needs this specificity because
+     circle.pt.lg above zeroes the stroke for every team that has a logo, and
+     a plain .pgated rule loses to it. Dashed so it never reads as the solid
+     .far ring, and drawn at the logo's own radius so it rings the badge
+     rather than hiding behind it. */
+  .cscat svg circle.pt.lg.pgated{stroke:var(--mark);stroke-width:1.5;
+    stroke-opacity:.9;stroke-dasharray:2.5 2}
+  .cscat svg circle.pt.pgated:not(.lg){stroke:var(--mark);stroke-width:1.5;
+    stroke-opacity:.9;stroke-dasharray:2.5 2}
   .cscat svg circle.pt.lg.hot{fill:none;stroke:var(--ink);stroke-width:1.4}
   .cscat svg image.lgp{pointer-events:none}
   .ctip{position:absolute;z-index:5;pointer-events:none;display:flex;gap:9px;
@@ -1204,12 +1213,13 @@ function renderList(){
      carries. Built here rather than inside agreement(), which returns only
      the figure and is shared by three pages. */
   const reg=(key,poll,mine,rho,n,label,other)=>{
-    PLOTS[key]={key,label,other,rho,n,pairs:pollPairs(poll,mine)};
+    PLOTS[key]={key,label,other,rho,n,pairs:pollPairs(poll,mine,out),
+                nGated:poll.filter(r=>out.has(r.team)).length};
     return key;
   };
   $('pollfacts').innerHTML = (sAP||sCO||sCF||ref)
     ? (sAP?fact(corrPct(sAP.rho),'CORRELATION WITH AP RANK',
-        `Rank agreement over the ${sAP.n} teams the AP ranks. +100% means the two orders agree exactly, 0% means no relation, −100% means they are reversed. Measured against the full ranking, so the victors gate does not move it. Where either side ties, the tied teams take the mean of the places they span, so a tie contributes no order that was not there.`,
+        `Rank agreement over the ${sAP.n} teams the AP ranks. +100% means the two orders agree exactly, 0% means no relation, −100% means they are reversed. Measured against the full ranking rather than the gated one. The gate removes teams rather than reordering them, so a gated figure would be this same number with the struck-through teams deleted from the sample \u2014 and those are the teams the two sides most disagree about, so it would read higher only by declining to count the disagreement. The plot rings them instead. Where either side ties, the tied teams take the mean of the places they span, so a tie contributes no order that was not there.`,
         reg('ap',ap.ranks,fullRank,sAP.rho,sAP.n,'This ranking against the AP poll','AP')):'')
       +(sCO?fact(corrPct(sCO.rho),'CORRELATION WITH COACHES RANK',
         `Rank agreement over the ${sCO.n} teams the Coaches poll ranks.`,
@@ -3471,11 +3481,20 @@ let pollPlot=null;    // {key,label,pairs,rho,n,other} or null
    POLLS against each other, so the name is carried rather than assumed. */
 const vAxis=p=>p.mineLabel||'this ranking';
 
-function pollPairs(pollRanks, mine){
+/* `excluded` is the set the victors gate struck through. A pair is still
+   PLOTTED and still COUNTED when its team is in it -- the correlation is
+   measured over the full ranking on purpose, because the gate removes teams
+   rather than reordering them, so a gated correlation is arithmetically the
+   same figure with the excluded teams deleted from the sample. Deleting them
+   would raise the number by dropping exactly the teams the two sides disagree
+   about, which is the opposite of what the figure is for. So the gate shows up
+   as a mark on the point, not as a smaller sample. */
+function pollPairs(pollRanks, mine, excluded){
   const out=[];
   for(const r of pollRanks){
     const m=mine.get(r.team);
-    if(m!=null) out.push({team:r.team,poll:r.rank,ours:m});
+    if(m!=null) out.push({team:r.team,poll:r.rank,ours:m,
+                          gated:!!(excluded&&excluded.has(r.team))});
   }
   return out.sort((a,b)=>a.poll-b.poll);
 }
@@ -3557,15 +3576,16 @@ function pollScatter(p){
   }
   const dots=pairs.map(d=>{
     const off=d.poll-d.ours;          // positive: we are higher on them
-    const cls=Math.abs(off)>=Math.max(6,hi*0.12)?'pt far':'pt';
+    const cls=(Math.abs(off)>=Math.max(6,hi*0.12)?'pt far':'pt')+(d.gated?' pgated':'');
     return scatPt(sx(d.poll),sy(d.ours),d.team,{s:PS,r:3,cls,data:
       `data-d="${esc(`${p.other} #${d.poll} · ${vAxis(p)} #${d.ours}`)}" `+
       `data-e="${esc(
         /* "we" only reads right when one side IS this ranking; the
            yardstick plot sets two polls against each other. */
+        (d.gated?'Struck through by the victors gate \u2014 ':'')+(
         off===0?'Exact agreement':off>0
           ?`${p.mineLabel?p.mineLabel+' is':'We are'} ${off} place${off===1?'':'s'} higher`
-          :`${p.mineLabel?p.mineLabel+' is':'We are'} ${-off} place${off===-1?'':'s'} lower`)}"`});
+          :`${p.mineLabel?p.mineLabel+' is':'We are'} ${-off} place${off===-1?'':'s'} lower`))}"`});
   }).join('');
   /* Name the half-dozen furthest from the diagonal: the plot's whole point
      is which teams the two sides read differently, and a reader should not
@@ -3606,7 +3626,15 @@ function showPollPlot(p){
     `differ on that team. Above the line ${esc(vAxis(p))} is <b>higher</b> on a team `+
     `than ${p.other} is; below it, lower. The solid grey line is the best straight fit `+
     `through the logos: it lies flat when the two orders are unrelated and tilts onto the `+
-    `diagonal as they agree. Point at or near any team for its two places.</p>`+
+    `diagonal as they agree. Point at or near any team for its two places.`+
+    (p.nGated?` <b>${p.nGated}</b> of them ${p.nGated===1?'is':'are'} ringed and dashed: `+
+      `the victors gate struck ${p.nGated===1?'it':'them'} through. `+
+      `${p.nGated===1?'It is':'They are'} still plotted and still counted here. The `+
+      `gate removes teams rather than reordering them, so measuring over the gated `+
+      `set would give this same figure with ${p.nGated===1?'that team':'those teams'} `+
+      `deleted \u2014 and ${p.nGated===1?'it is':'they are'} among the teams the two `+
+      `sides most disagree about, so dropping ${p.nGated===1?'it':'them'} would raise `+
+      `the number by declining to count the disagreement.`:'')+`</p>`+
     /* A page that defines a play bar (football's steps through the weeks)
        puts it above the plot; the others draw the plot alone. */
     (typeof pollPlayBar==='function'?pollPlayBar(p):'')+
@@ -3668,7 +3696,15 @@ function pollFrames(p){
     const rows=wm==='off'?rank(ENG,SEASON,w):weighted(ENG,SEASON,w,{mode:wm}).rows;
     const mine=new Map(rows.map(r=>[r.team,r.rank]));
     const a=agreement(poll.ranks,mine);
-    if(a) out.push({w,tw:poll.throughWeek,rho:a.rho,pairs:pollPairs(poll.ranks,mine)});
+    /* The gate is re-run at each week the animation steps to, not carried from
+       the week the plot was opened on: its tier changes with the schedule, so a
+       fixed set would ring the wrong teams in every earlier frame. */
+    const cfg=gateFor(w);
+    const gx=applyGate(ENG,rows,cfg.mode,cfg.n,w);
+    const kept=new Set(gx.kept.map(r=>r.team));
+    const ex=new Set(gx.all.filter(r=>!kept.has(r.team)).map(r=>r.team));
+    if(a) out.push({w,tw:poll.throughWeek,rho:a.rho,pairs:pollPairs(poll.ranks,mine,ex),
+                    nGated:poll.ranks.filter(r=>ex.has(r.team)).length});
   }
   return out;
 }
