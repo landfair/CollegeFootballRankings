@@ -1179,26 +1179,38 @@ def main():
                    if w is not None), default=None)
     games, skipped, dropped = build_games(raw, teams, drop_titles=not a.include_title_games)
 
-    # Built here, from the same rows, before `raw` is reused for the postseason.
+    # Regular-season fixtures, from the rows already in hand.
     soon = []
     if not a.no_upcoming:
         print("  fixtures still to play")
         soon = build_upcoming(raw, teams)
+
+    post_raw = None
+    if a.postseason:
+        offset = max((g["week"] for g in games), default=0)
+        print("  games, postseason")
+        post_raw = get("/games", {"year": a.year, "seasonType": "postseason"}, key)
+        pg, ps, pd = build_games(post_raw, teams, week_offset=offset, drop_titles=False,
+                                 tag_cfbd=False)
+        games += pg
+        skipped += ps
+        dropped += pd
+
+    # Bowls and playoff games not yet played are fixtures too. They live in the
+    # postseason feed, which is fetched after the regular-season one, so
+    # building the list from the regular rows alone silently loses every one of
+    # them -- and once the regular season ends that is the WHOLE fixture list.
+    # It read as "no games left" on 20 December 2026 with 32 bowls unplayed,
+    # Florida vs Nebraska among them.
+    if soon is not None and not a.no_upcoming and post_raw:
+        soon = (soon or []) + build_upcoming(post_raw, teams)
+        soon.sort(key=lambda r: (r["date"], r["home"]))
+    if not a.no_upcoming:
         if soon:
             print(f"     {len(soon)} fixtures, {soon[0]['date']} .. {soon[-1]['date']}"
                   f", {sum(1 for r in soon if r.get('tbd'))} without a kickoff time")
         else:
             warn("the feed listed no fixtures ahead of today")
-
-    if a.postseason:
-        offset = max((g["week"] for g in games), default=0)
-        print("  games, postseason")
-        raw = get("/games", {"year": a.year, "seasonType": "postseason"}, key)
-        pg, ps, pd = build_games(raw, teams, week_offset=offset, drop_titles=False,
-                                 tag_cfbd=False)
-        games += pg
-        skipped += ps
-        dropped += pd
 
     if not games:
         die(f"no completed games found for {a.year}. If the season hasn't started, "

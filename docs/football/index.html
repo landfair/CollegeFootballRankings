@@ -1262,11 +1262,21 @@ function renderList(){
     ? 'no polls — each one describes a single season'
     : 'no poll published this early');
   /* Worth naming: otherwise a finished season opening short of its last week
-     reads as a bug rather than the point. */
-  if(h<SEASON.maxWeek&&h===selectionWeek($('season').value))
+     reads as a bug rather than the point. Since bowls and the playoff were
+     folded in, it needs to say so outright -- a reader looking at a team's
+     record here sees it WITHOUT its bowl, and the only clue was a slider
+     sitting short of its maximum. Naming the games that are out there, and how
+     many weeks of them, turns a silent omission into a stated horizon. */
+  if(h<SEASON.maxWeek&&h===selectionWeek($('season').value)){
+    const r=regEnd(), extra=r!=null?SEASON.maxWeek-r:0;
+    const past=extra>0
+      ? ' — bowls and the playoff follow, ' +
+        (extra===1?'one more week':extra+' more weeks') + ' on the slider'
+      : ' — the season runs on past this point';
     bits.push(cf&&cf.throughWeek===h
-      ? '<b>selection week</b> — the playoff field was set here'
-      : '<b>last week anyone voted</b> — the season runs on past this point');
+      ? '<b>selection week</b>, where the playoff field was set'+past
+      : '<b>last week anyone voted</b>'+past);
+  }
   if($('season').value==='2020')
     bits.push('<b>2020 was shortened by the pandemic</b>; some teams played only a handful of games');
   if(g.auto){ $('gmode').value='auto'; if(g.mode!=='off') $('gn').value=String(g.n); }
@@ -1774,6 +1784,23 @@ function renderTeam(team){
   let html='<p><button class="back" id="back">&larr; All teams</button></p>'+
     `<div class="thead"><h2>${logo(team,true)}${esc(team)}</h2>`+
     `<span class="sub">${esc(info.conference||'')}</span></div>`;
+  /* The record and the game list below both stop at the chosen week. On a
+     finished season the page opens at selection week, so a team that played a
+     bowl shows a record WITHOUT it and no game for it -- which reads as missing
+     data rather than as a horizon. Say it, and count what is being held back,
+     so the reader knows to move the slider rather than doubt the file. */
+  {
+    const r=regEnd();
+    if(r!=null&&h<=r&&SEASON.maxWeek>r){
+      const later=SEASON.games.filter(x=>x.week>r&&x.week<=SEASON.maxWeek&&
+                        (x.winner===team||x.loser===team)).length;
+      if(later)
+        html+='<p class="status">Showing '+weekPhrase(h)+'. '+esc(team)+
+          ' played '+(later===1?'one more game':later+' more games')+
+          ' in the postseason; move the slider to the end to include '+
+          (later===1?'it':'them')+'.</p>';
+    }
+  }
   html+='<div class="facts">'+
     `<div class="fact"><b>#${me.rank}</b><span>HERE</span></div>`+
     `<div class="fact"><b>${me.wins}‑${me.losses}</b><span>RECORD</span></div>`+
