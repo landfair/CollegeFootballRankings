@@ -1,182 +1,8 @@
 {
  "sport": "wbasketball",
  "season": 2027,
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "upcoming": [
-  {
-   "date": "2026-12-18",
-   "home": "Ball State",
-   "away": "San Francisco",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "California Baptist",
-   "away": "Howard",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Chattanooga",
-   "away": "Tennessee State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Chicago State",
-   "away": "Eastern Washington",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Dallas Christian",
-   "away": "Tarleton State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Drake",
-   "away": "Evansville",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Florida International",
-   "away": "Morgan State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Idaho State",
-   "away": "Oregon State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Illinois",
-   "away": "Western Illinois",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Indiana State",
-   "away": "Murray State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Maryland",
-   "away": "UMBC",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "New Mexico",
-   "away": "UC Irvine",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "North Carolina Central",
-   "away": "Hampton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "North Texas",
-   "away": "Alcorn State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Northern Illinois",
-   "away": "Omaha",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Northwestern",
-   "away": "George Washington",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Pacific",
-   "away": "Nevada",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Pennsylvania",
-   "away": "William & Mary",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Pepperdine",
-   "away": "Air Force",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Purdue Fort Wayne",
-   "away": "Eastern Michigan",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Rhode Island",
-   "away": "Dartmouth",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "SMU",
-   "away": "Coppin State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Sacred Heart",
-   "away": "Marist",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Seattle U",
-   "away": "Portland State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Southern Utah",
-   "away": "Cal State Fullerton",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Syracuse",
-   "away": "Bucknell",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Tennessee",
-   "away": "Baylor",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "UT Martin",
-   "away": "Southern Arkansas",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-18",
-   "home": "Vanderbilt",
-   "away": "Belmont",
-   "tbd": false
-  },
   {
    "date": "2026-12-19",
    "home": "App State",
@@ -311,6 +137,12 @@
   },
   {
    "date": "2026-12-19",
+   "home": "Hampton",
+   "away": "Morgan State",
+   "tbd": false
+  },
+  {
+   "date": "2026-12-19",
    "home": "Houston Christian",
    "away": "LSU New Orleans",
    "tbd": false
@@ -403,12 +235,6 @@
    "date": "2026-12-19",
    "home": "Morehead State",
    "away": "Davis & Elkins",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-19",
-   "home": "Morgan State",
-   "away": "Hampton",
    "tbd": false
   },
   {
@@ -803,6 +629,12 @@
   },
   {
    "date": "2026-12-20",
+   "home": "Liberty",
+   "away": "Washington State",
+   "tbd": false
+  },
+  {
+   "date": "2026-12-20",
    "home": "Lindenwood",
    "away": "Central Michigan",
    "tbd": false
@@ -1087,12 +919,6 @@
    "date": "2026-12-20",
    "home": "Washington",
    "away": "Portland State",
-   "tbd": false
-  },
-  {
-   "date": "2026-12-20",
-   "home": "Washington State",
-   "away": "Liberty",
    "tbd": false
   },
   {
@@ -7073,12 +6899,6 @@
   },
   {
    "date": "2027-01-15",
-   "home": "Saint Mary's",
-   "away": "Seattle U",
-   "tbd": false
-  },
-  {
-   "date": "2027-01-15",
    "home": "Towson",
    "away": "Campbell",
    "tbd": false
@@ -7657,6 +7477,12 @@
    "date": "2027-01-16",
    "home": "Saint Louis",
    "away": "Duquesne",
+   "tbd": false
+  },
+  {
+   "date": "2027-01-16",
+   "home": "Saint Mary's",
+   "away": "Seattle U",
    "tbd": false
   },
   {
