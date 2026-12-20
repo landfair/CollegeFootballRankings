@@ -1787,26 +1787,69 @@ function renderTeam(team){
   /* A team still alive in the playoff whose next game the feed has not named
      yet shows no fixture at all, which reads exactly like a finished season.
      On 20 December 2026 the feed had all four first-round results but only one
-     of the four quarterfinals, so six of the eight survivors looked done. The
-     bracket is knowable without the feed: the last CFP poll names the field,
-     and a team in it that has not lost since the regular season is still in.
-     Say so rather than leave a blank that means the opposite of the truth. */
+     of the four quarterfinals, so six of the eight survivors looked done.
+
+     The opponent does not need the feed. The last CFP poll seeds the field, the
+     twelve-team bracket is fixed -- seeds 1 to 4 bye, then 5v12, 6v11, 7v10,
+     8v9, and the byes meet those winners 1v8/9, 2v7/10, 3v6/11, 4v5/12 -- and
+     the results already in the file say who advanced. Derived that way all four
+     2026 quarterfinals come out right. So name the opponent when it is settled,
+     and name both candidates when it is not: "winner of Texas / USC" is far
+     more use than silence, and it is the same thing a bracket on a wall says.
+
+     Deliberately limited to the quarterfinals. Semifinal pairings depend on
+     results not yet played, and guessing two rounds ahead would print pairings
+     that never happen. Past that the notice falls back to saying the team is
+     still in. This reads the seeding and the games; it does not hardcode 2026.
+
+     A caveat worth keeping: this assumes the current twelve-team format with
+     byes for the top four. If the format changes again -- it went from four to
+     twelve in 2024 -- PAIR below is what needs revisiting, and until then a
+     field that is not twelve teams falls back to the plain notice. */
   {
     const r=regEnd();
-    const cfpField=(()=>{
+    const cfp=(()=>{
       if(r==null) return null;
       let best=null;
       for(const p of (SEASON.polls||[]))
         if(/CFP/i.test(p.poll)&&(!best||p.throughWeek>best.throughWeek)) best=p;
-      return best?new Set(best.ranks.map(x=>x.team)):null;
+      return best||null;
     })();
-    if(cfpField&&cfpField.has(team)&&h>r&&!(RT&&RT.games&&RT.games.length)){
+    const inField=cfp&&cfp.ranks.slice(0,12).some(x=>x.team===team);
+    /* "Has not lost" is not enough to mean "still playing": the champion never
+       loses, so on a finished season it read as still alive -- 2023 Michigan
+       and 2019 LSU both did. A season whose last week is in the past is over,
+       whoever won it. Only the season still being played can have a team left
+       in, and that is the one whose newest bucket is the newest data there is. */
+    const seasonLive=(()=>{
+      const opts=[...$('season').options].map(o=>+o.value).filter(Number.isFinite);
+      return !isCombined()&&+$('season').value>=Math.max(...opts);
+    })();
+    if(seasonLive&&inField&&h>r&&!(RT&&RT.games&&RT.games.length)){
       const lostAfter=SEASON.games.some(x=>x.week>r&&x.week<=h&&x.loser===team);
-      if(!lostAfter)
-        html+='<p class="status">'+esc(team)+' is still in the playoff. Its next '+
-          'game is not in the fixture file yet &mdash; the feed publishes a '+
-          'round once the bracket fills, and it runs behind the result that '+
-          'fills it.</p>';
+      if(!lostAfter){
+        const bySeed=new Map(cfp.ranks.slice(0,12).map(x=>[x.rank,x.team]));
+        const seedOf=new Map([...bySeed].map(([k,v])=>[v,k]));
+        const won=new Set(SEASON.games.filter(x=>x.week>r&&x.week<=h).map(x=>x.winner));
+        const played=SEASON.games.filter(x=>x.week>r&&x.week<=h)
+          .some(x=>x.winner===team||x.loser===team);
+        const PAIR={1:[8,9],2:[7,10],3:[6,11],4:[5,12]};
+        const sd=seedOf.get(team);
+        let line=esc(team)+' is still in the playoff.';
+        /* Only the byes, and only before they have played their first game. */
+        if(bySeed.size===12&&PAIR[sd]&&!played){
+          const cand=PAIR[sd].map(n=>bySeed.get(n)).filter(Boolean);
+          const through=cand.filter(c=>won.has(c));
+          if(through.length===1)
+            line+=' It plays <b>'+esc(through[0])+'</b> in the quarterfinal.';
+          else if(cand.length===2)
+            line+=' It plays the winner of <b>'+esc(cand[0])+'</b> and <b>'+
+                  esc(cand[1])+'</b> in the quarterfinal.';
+        }
+        html+='<p class="status">'+line+' The game is not in the fixture file '+
+          'yet &mdash; the feed publishes a round once the bracket fills, and it '+
+          'runs behind the result that fills it.</p>';
+      }
     }
   }
 
