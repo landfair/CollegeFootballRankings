@@ -15,17 +15,18 @@ team page survives the move.
 | Path | What it is |
 |---|---|
 | `docs/engine.js` | The ranking engine, shared by all three sections. Verified against the research build: 1,974 comparisons, zero differences. |
-| `docs/index.html` | Football rankings, with the AP and Coaches polls and ESPN's power index alongside. |
-| `docs/about.html` | How the method works, and what it can't do. |
-| `docs/season-20XX.json` | Football results, polls and box-score team statistics, one file per season (2014–2026); the current season also carries ESPN's power index. The statistics cover the regular season and championship weekend, the same games the ranking grades, and leave out havoc before 2016, where the feed measures it on another scale. |
-| `docs/season-all.json` | Every football season stacked into one, for the **All 13 seasons** view. Built from the files above by `build_combined.py`, never fetched. |
+| `docs/index.html` | The landing page: a chooser listing all three sections, ordered by what is in season. Reads each section's data for freshness, so the order follows the calendar without being edited. |
+| `docs/football/index.html` | Football rankings, with the AP and Coaches polls and ESPN's power index alongside. |
+| `docs/football/about.html` | How the method works, and what it can't do. |
+| `docs/football/season-20XX.json` | Football results, polls and box-score team statistics, one file per season (2014–2026); the current season also carries ESPN's power index. The statistics cover the regular season and championship weekend, the same games the ranking grades, and leave out havoc before 2016, where the feed measures it on another scale. |
+| `docs/football/season-all.json` | Every football season stacked into one, for the **All 13 seasons** view. Built from the files above by `build_combined.py`, never fetched. |
 | `docs/ncaam/` | The same, for men's college basketball (2021–22 through 2026–27). |
 | `docs/ncaaw/` | The same, for women's college basketball (2021–22 through 2026–27). Polls only from 2026–27, entered by hand — see below. |
 | `polls/ncaaw-2027.json` | The women's AP and Coaches polls for 2026–27, copied in by hand; `fetch_wbasketball.py` merges them on every pull. |
 | `docs/basketball/` | A redirect stub to `/ncaam/`, so links handed out before the rename still work. |
 | `recursive-rankings.html` | The research build — slates, the draft triangle, per-game revision history, poll comparison, backtesting. Open it directly; it loads a season through its own file picker. |
 | `fetch_season.py` | Pulls a football season from CollegeFootballData.com. |
-| `build_combined.py` | Rebuilds `docs/season-all.json` from the season files. Run it after every football pull. |
+| `build_combined.py` | Rebuilds `docs/football/season-all.json` from the season files. Run it after every football pull. |
 | `build_logos.py` | Writes `logos.json` in each section: team name to ESPN id, for the logo drawn beside every team name. Only logos checked to load on CollegeFootballData's CDN are kept (every top-division team, and most lower-division opponents); the reader's browser fetches them from there, lazily, as rows come into view. Re-run when a new team appears; a team without an entry gets an empty space of the same width. |
 | `fetch_basketball.py` | Pulls a men's basketball season from CollegeBasketballData.com. The same API key works for both. |
 | `fetch_wbasketball.py` | Pulls a women's basketball season from the wehoop data repository. No API key; needs `pyarrow`. |
@@ -79,14 +80,14 @@ ranked one regardless of when it fell.
 
 ```sh
 export COLLEGE_FOOTBALL_API_KEY='your-key'   # free at collegefootballdata.com/key
-python3 fetch_season.py --year 2026 --out docs/season-2026.json --include-title-games
-python3 build_combined.py --out docs/season-all.json   # after every football pull
+python3 fetch_season.py --year 2026 --out docs/football/season-2026.json --include-title-games
+python3 build_combined.py --out docs/football/season-all.json   # after every football pull
 python3 fetch_basketball.py --season 2027 --out docs/ncaam/season-2027.json
 python3 fetch_wbasketball.py --season 2027 --out docs/ncaaw/season-2027.json
 ```
 
 **Rebuild the combined file after every football pull**, and commit it with the
-season file. The **All 13 seasons** view reads `docs/season-all.json` and nothing
+season file. The **All 13 seasons** view reads `docs/football/season-all.json` and nothing
 else, so a pull that skips `build_combined.py` leaves that view frozen at the last
 rebuild while every single-season view moves on, with nothing on the page to say
 so. In November 2026 it sat a week behind across three commits before anyone

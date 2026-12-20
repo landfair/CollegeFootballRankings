@@ -1024,7 +1024,7 @@ def selftest():
     checks.append(("the power index never reaches the game list",
                    all(not (set(g) & {"fpi", "rank", "sos", "sor"}) for g in games)))
     checks.append(("the fixture file is named beside the season file",
-                   upcoming_path("docs/season-2026.json") == "docs/upcoming-2026.json"))
+                   upcoming_path("docs/football/season-2026.json") == "docs/football/upcoming-2026.json"))
     checks.append(("an oddly named output still gets a fixture file",
                    upcoming_path("out.json") == "out.upcoming.json"))
     checks.append(("postseason games are not tagged for poll alignment",

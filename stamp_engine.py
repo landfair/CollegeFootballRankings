@@ -29,10 +29,17 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 ENGINE = ROOT / "docs" / "engine.js"
-# Every page that imports the engine. docs/basketball/index.html is deliberately
-# absent: since the men's and women's games were split it is a redirect stub with
-# no import to stamp, and listing it here would fail the run on every build.
-PAGES = [ROOT / "docs" / "index.html",
+# Every page that imports the engine. Two pages under docs/ are deliberately
+# absent, and the run fails loudly on a listed page with no import, which is how
+# a page that silently stopped importing gets caught -- so absence here has to be
+# deliberate and explained:
+#   docs/basketball/index.html  a redirect stub since the men's and women's games
+#                               were split; no import to stamp.
+#   docs/index.html             the root chooser since football's regular season
+#                               ended; it only links to the three sections and
+#                               reads their season files for freshness, so it
+#                               loads no engine at all.
+PAGES = [ROOT / "docs" / "football" / "index.html",
          ROOT / "docs" / "ncaam" / "index.html",
          ROOT / "docs" / "ncaaw" / "index.html"]
 

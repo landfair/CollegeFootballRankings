@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the combined football season: every year at once, as one season.
 
-    python3 build_combined.py --out docs/season-all.json
+    python3 build_combined.py --out docs/football/season-all.json
 
 The thirteen football season files are concatenated into a single payload and
 graded as though they were one very long season. A team is one node across all
@@ -158,7 +158,7 @@ def check(payload, top="FBS"):
 def main():
     p = argparse.ArgumentParser(
         description="Combine every football season into one")
-    p.add_argument("--out", default="docs/season-all.json")
+    p.add_argument("--out", default="docs/football/season-all.json")
     p.add_argument("--dir", default="docs")
     p.add_argument("--from-year", type=int, default=2014)
     p.add_argument("--to-year", type=int, default=None)
