@@ -159,7 +159,7 @@ def main():
     p = argparse.ArgumentParser(
         description="Combine every football season into one")
     p.add_argument("--out", default="docs/football/season-all.json")
-    p.add_argument("--dir", default="docs")
+    p.add_argument("--dir", default="docs/football")
     p.add_argument("--from-year", type=int, default=2014)
     p.add_argument("--to-year", type=int, default=None)
     a = p.parse_args()

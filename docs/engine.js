@@ -108,6 +108,10 @@ export function ingest(raw){
           maxWeek:Math.max(...games.map(g=>g.week)),
           topDivision:raw.topDivision||'FBS',sport:raw.sport||'football',
           dates:Array.isArray(raw.dates)?raw.dates:null,
+          /* Where the regular season ended, when the file carries the
+             postseason. Passed through for labelling only -- no grading
+             anywhere reads it, exactly as nothing reads polls or fpi. */
+          regularEnd:Number.isFinite(raw.regularEnd)?raw.regularEnd:null,
           postseason:Array.isArray(raw.postseason)?raw.postseason:[]};
 }
 

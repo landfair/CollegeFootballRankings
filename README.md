@@ -80,8 +80,8 @@ ranked one regardless of when it fell.
 
 ```sh
 export COLLEGE_FOOTBALL_API_KEY='your-key'   # free at collegefootballdata.com/key
-python3 fetch_season.py --year 2026 --out docs/football/season-2026.json --include-title-games
-python3 build_combined.py --out docs/football/season-all.json   # after every football pull
+python3 fetch_season.py --year 2026 --out docs/football/season-2026.json --include-title-games --postseason
+python3 build_combined.py   # after every football pull; defaults are correct
 python3 fetch_basketball.py --season 2027 --out docs/ncaam/season-2027.json
 python3 fetch_wbasketball.py --season 2027 --out docs/ncaaw/season-2027.json
 ```
@@ -153,6 +153,10 @@ not have is warned about and left out.
 
 The basketball fetcher also stores the postseason — the NCAA tournament, the NIT
 and the rest — under its own `postseason` key. **These games are never ranked.**
+This is deliberately *unlike* football, where bowls and the playoff were folded
+into the ranking in December 2026: football has no feature that predicts its
+postseason, while basketball's March Madness view exists to pick a bracket and
+would be worthless if the ranking had already seen the tournament it is picking.
 `ingest()` reads only `games`, and postseason rows carry a plain date rather than
 a day index, so even a merge would be dropped. Keeping them apart is the point: a
 ranking asked which teams will reach a Final Four must not have seen the Final

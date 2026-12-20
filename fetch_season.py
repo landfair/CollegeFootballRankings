@@ -1306,6 +1306,14 @@ def main():
         g.pop("_cfbd", None)
     games.sort(key=lambda g: (g["week"], g["home"]))
     payload = {"teams": ordered_teams(teams, 'FBS'), "games": games}
+    # Where the regular season ended, so the page can label the weeks past it
+    # as bowls and the playoff rather than "week 21". Recorded only when the
+    # postseason is actually in the file; without it there is nothing past
+    # reg_end and the key would say nothing. It rides in its own key, like the
+    # polls and the power index -- ingest() reads only `games`, so it cannot
+    # reach a grade.
+    if a.postseason and reg_end is not None:
+        payload["regularEnd"] = reg_end
     if polls:
         payload["polls"] = polls
     if team_stats:

@@ -726,7 +726,7 @@ import {WIN, esc, ingest, engine, rank, applyGate, pollAt,
         agreement, revision, sparkHTML, weighted,
         rankHistory, rankChart,
         backtest, mcnemar, lookback, schedule, split, remaining,
-        corrPct} from '../engine.js?v=49a3c56f1cd5';
+        corrPct} from '../engine.js?v=7452b7fe8cb3';
 
 const SHOW=100;
 
@@ -806,7 +806,40 @@ const spanAt=h=>{
 };
 const weekName=h=>{
   const sp=spanAt(h);
-  return sp?`${sp.label} wk ${h-sp.from+1}`:'week '+h;
+  if(sp) return `${sp.label} wk ${h-sp.from+1}`;
+  return 'week '+h;
+};
+
+/* Weeks past the regular season are bowls and the playoff. A bare "week 21"
+   tells a reader nothing -- it reads like a regular-season week that somehow
+   exists in January -- so those buckets get named. regularEnd is written by
+   fetch_season.py only when the postseason is in the file, so a season without
+   one (the season in progress) has no key and nothing below fires.
+
+   The rounds are not labelled individually. The feed does not say which bowl is
+   which, and guessing from the week number would be wrong the moment the
+   playoff format changes again -- as it did in 2024, going from four teams to
+   twelve. "Postseason" is what can be said honestly. */
+const regEnd=()=>{
+  const c=SEASON&&SEASON.combined;
+  if(c) return null;                 /* the combined view labels by season */
+  const r=SEASON&&SEASON.regularEnd;
+  return Number.isFinite(r)?r:null;
+};
+const isPost=h=>{const r=regEnd();return r!=null&&h>r;};
+/* The same label in running prose, where "week 12" reads better than "12".
+   Postseason buckets say the same thing in both forms. */
+const weekPhrase=(h,cap)=>{
+  if(isCombined()) return weekName(h);
+  const r=regEnd();
+  if(r==null||h<=r) return (cap?'Week ':'week ')+h;
+  return weekLabel(h);
+};
+const weekLabel=h=>{
+  if(isCombined()) return weekName(h);
+  const r=regEnd();
+  if(r==null||h<=r) return String(h);
+  return h===r+1?'bowls':'postseason \u00b7 wk '+(h-r);
 };
 
 /* Fixtures carry dates rather than weeks. Weeks here are renumbered from
@@ -1141,7 +1174,7 @@ function sosInfo(S,rows){
 function renderList(){
   showView('list');
   const {h,g,rows,W,prev,S,P,gated}=current();
-  $('wkv').textContent=isCombined()?weekName(h):h;
+  $('wkv').textContent=weekLabel(h);
   /* The gate strikes a team through rather than dropping its row. Dropped rows
      left the # column running 1, 2, 3, 5, 8 with nothing to say what had fallen
      out, and RENUMBERING the # column would have been worse: Best win, Worst
@@ -1715,7 +1748,7 @@ function renderTeam(team){
   const atEnd=h>=Math.max(...ENG.byWeek.keys());
   const RT=R&&atEnd?R.get(team):null;
   const FT=(atEnd&&SEASON.fpi)?(SEASON.fpi.byTeam.get(team)||null):null;
-  $('wkv').textContent=isCombined()?weekName(h):h;
+  $('wkv').textContent=weekLabel(h);
   showView('team');
   const me=rows.find(r=>r.team===team);
   if(!me){
@@ -1724,7 +1757,7 @@ function renderTeam(team){
       '<p class="msg">'+(outside
         ? esc(team)+' is outside '+esc(ENG.topDivision)+', so it is graded but never ranked. '+
           'Its results still count in its opponents&rsquo; records.'
-        : esc(team)+' has not played through '+(isCombined()?weekName(h):'week '+h)+'.')+'</p>';
+        : esc(team)+' has not played through '+(weekPhrase(h))+'.')+'</p>';
     $('back').onclick=()=>go(null);
     return;
   }
@@ -1841,7 +1874,7 @@ function renderTeam(team){
     const ow=others.filter(x=>x.res===WIN).length;
     const gk=gkey(ENG.games[e.id]), fl=canWif&&WI.keys.has(gk);
     html+=`<div class="g${fl?' flipped':''}"><div class="grow">`+
-      `<span class="gw">${esc(isCombined()?weekName(w):'Week '+w)}</span>`+
+      `<span class="gw">${esc(weekPhrase(w,1))}</span>`+
       `<span class="res ${e.res===WIN?'w':'l'} act">${e.res===WIN?'beat':'lost to'}</span>`+
       (canWif?`<span class="res ${e.res===WIN?'l':'w'} hyp" title="${esc('In the alternate '+
         'universe only. The rest of this line is the game as played.')}">`+
@@ -1857,7 +1890,7 @@ function renderTeam(team){
           ' this one. Flip as many as you like.')}">${fl?'undo':'what if?'}</button>`:'')+
         `</div>`+
       sparkHTML(revision(ENG,team,w,h),{pool:ENG.scoring==='pooled',unit:'week',
-        label:n=>isCombined()?weekName(n):'wk '+n})+'</div>';
+        label:n=>weekPhrase(n)})+'</div>';
   }
   html+='</div>';
 
@@ -1904,7 +1937,7 @@ function renderTeam(team){
      -- which happens on any redraw while a what-if is open, a change of week
      or of scoring among them. */
   if(!isCombined()) renderHistory(team);
-  $('status').innerHTML=`Through <b>${esc(isCombined()?weekName(h):'week '+h)}</b> · each line is what that game is worth now, `+
+  $('status').innerHTML=`Through <b>${esc(weekPhrase(h))}</b> · each line is what that game is worth now, `+
     `and how that has moved since it was played`;
 }
 
@@ -2521,7 +2554,7 @@ let statKey='rank', statAsc=true;
 function renderStats(){
   const {h,rows}=current();
   showView('stats');
-  $('wkv').textContent=isCombined()?weekName(h):h;
+  $('wkv').textContent=weekLabel(h);
   const TS=SEASON.teamStats;
   const back='<p><button class="back" id="back">&larr; Rankings</button> '+
     '<button class="back" id="tocorr">What moves with what &rarr;</button></p>';
@@ -2559,7 +2592,7 @@ function renderStats(){
     return i<0?esc(t):esc(t.slice(0,i))+' <br>'+esc(t.slice(i+1));};
   let html=back+
     `<div class="thead"><h2>Team stats</h2><span class="sub">${sorted.length} FBS teams `+
-    `through ${isCombined()?weekName(h):'week '+h}</span></div>`+
+    `through ${weekPhrase(h)}</span></div>`+
     '<p class="slateintro"><b>FBS only.</b> The feed behind these figures covers the top '+
     'division and nothing else, so this table holds about a fifth of the teams the '+
     'ranking places — every other view on this site shows the whole field. Everything '+
@@ -3436,7 +3469,7 @@ function paintYearsAvg(S,live){
 function renderCorr(){
   const {h}=current();
   showView('corr');
-  $('wkv').textContent=isCombined()?weekName(h):h;
+  $('wkv').textContent=weekLabel(h);
   const TS=SEASON.teamStats;
   const host=$('corrview');
   const back='<p><button class="back" id="back">&larr; Rankings</button> '+
@@ -3464,7 +3497,7 @@ function renderCorr(){
 
   let html=back+
     `<div class="thead"><h2>What moves with what</h2><span class="sub">`+
-    `${pairs.length} pairs over ${data.length} FBS teams, through ${isCombined()?weekName(h):'week '+h}`+`</span></div>`+
+    `${pairs.length} pairs over ${data.length} FBS teams, through ${weekPhrase(h)}`+`</span></div>`+
     '<p class="slateintro">'+'<b>FBS only</b>, like the stats table it is built from. '+
     'Pick one column and every other is ranked by how closely it moves with it '+
     '— which side of the ball tracks the rating more closely, say — or switch '+
@@ -4080,7 +4113,7 @@ function wireHistory(host,team){
 
 function renderSlates(bucket){
   const h=+$('wk').value;
-  $('wkv').textContent=isCombined()?weekName(h):h;
+  $('wkv').textContent=weekLabel(h);
   showView('slates');
   const buckets=[];
   for(let w=1;w<=h;w++) if(ENG.byWeek.get(w)) buckets.push(w);
@@ -4124,12 +4157,12 @@ function renderSlates(bucket){
 
   let html='<p><button class="back" id="back">&larr; All teams</button></p>'+
     `<div class="thead"><h2>${esc(isCombined()?('through '+weekName(w)):('through week '+w))}</h2>`+
-    `<span class="sub">${n} scored result${n===1?'':'s'}${excl?` of ${n+excl} played`:''}, graded on everything through ${esc(isCombined()?weekName(h):'week '+h)}</span></div>`;
+    `<span class="sub">${n} scored result${n===1?'':'s'}${excl?` of ${n+excl} played`:''}, graded on everything through ${esc(weekPhrase(h))}</span></div>`;
 
   html+='<div class="slatenav">'+
     `<button class="wkbtn" id="slprev"${i===0?' disabled':''}>&lsaquo; previous</button>`+
     '<select id="slpick">'+buckets.map(x=>
-      `<option value="${x}"${x===w?' selected':''}>through ${esc(isCombined()?weekName(x):'wk '+x)}</option>`).join('')+
+      `<option value="${x}"${x===w?' selected':''}>through ${esc(weekPhrase(x))}</option>`).join('')+
     '</select>'+
     `<button class="wkbtn" id="slnext"${i===buckets.length-1?' disabled':''}>next &rsaquo;</button>`+
     '</div>';
@@ -4198,7 +4231,7 @@ function renderSlates(bucket){
           `${r.adj.toFixed(1)}<span class="nr" style="font-weight:400"> ${r.score.toFixed(1)}</span></td>`
         : `<td class="num">${r.score.toFixed(1)}</td>`)+
       `<td class="num nr">${r.rank}</td>`+
-      `<td class="rk nr">${esc(isCombined()?weekName(r.week):String(r.week))}</td>`+
+      `<td class="rk nr">${esc(weekLabel(r.week))}</td>`+
       `<td><button class="tm" data-t="${esc(r.team)}">${logo(r.team)}${esc(r.team)}</button></td>`+
       `<td><span class="res ${r.e.res===WIN?'w':'l'}">${r.e.res===WIN?'beat':'lost to'}</span></td>`+
       `<td><button class="tm" data-t="${esc(r.e.opp)}">${logo(r.e.opp)}${esc(r.e.opp)}</button></td>`+
@@ -4823,7 +4856,7 @@ async function pick(year){
     fc.hidden=!isCombined();
     document.body.classList.toggle('combined',isCombined());
     f.max=SEASON.maxWeek; f.value=1;
-    $('wkfromv').textContent=isCombined()?weekName(1):'1';
+    $('wkfromv').textContent=weekLabel(1);
     $('wklabel').textContent=isCombined()?'To':'Through week';
     useScoring();
     render();
@@ -4840,12 +4873,12 @@ $('wk').oninput=()=>{
   render();
 };
 function syncFrom(){
-  $('wkfromv').textContent=isCombined()?weekName(+$('wkfrom').value):$('wkfrom').value;
+  $('wkfromv').textContent=weekLabel(+$('wkfrom').value);
 }
 $('wkfrom').oninput=()=>{
   const w=$('wk');
   if(+$('wkfrom').value>+w.value){ w.value=$('wkfrom').value;
-    $('wkv').textContent=isCombined()?weekName(+w.value):w.value; }
+    $('wkv').textContent=weekLabel(+w.value); }
   syncFrom();
   /* The window changed, so the engine has to be rebuilt before anything is
      drawn from it -- render() alone would redraw the previous window. */
