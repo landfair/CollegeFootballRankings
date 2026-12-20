@@ -3606,6 +3606,21 @@ window.addEventListener('hashchange',()=>{
   if(!sameView(v,VIEW)){ VIEW=v; render(); }
 });
 
+/* What to tell someone whose data fetch failed. The old advice -- "serve this
+   folder over http://" -- is right only for a file:// visitor, and was badly
+   wrong for the case that actually happened: in December 2026 the sections
+   moved into /football/, /ncaam/ and /ncaaw/, and a browser holding the
+   PREVIOUS page from cache kept asking for data at the old path. That page
+   renders this message, so it has to name the real cause and the fix the
+   visitor can act on, rather than sending them to configure a web server. */
+function hint(){
+  if(location.protocol==='file:')
+    return 'Serve this folder over http:// \u2014 opening the file directly blocks the data load.';
+  return 'This page may be an outdated copy held in your browser cache. '+
+    'Reload with a hard refresh (Ctrl\u2011Shift\u2011R, or Cmd\u2011Shift\u2011R on a Mac), '+
+    'or <a href="'+'../'+'">start from the index</a>.';
+}
+
 async function pick(year){
   $('status').textContent='Loading '+year+'…';
   try{
@@ -3617,7 +3632,7 @@ async function pick(year){
   }catch(e){
     $('status').textContent=e.message;
     $('tbl').innerHTML='<tbody><tr><td class="msg">'+esc(e.message)+
-      '<br>Serve this folder over http:// — opening the file directly blocks the data load.</td></tr></tbody>';
+      '<br>'+hint()+'</td></tr></tbody>';
   }
 }
 $('season').onchange=e=>{ VIEW={kind:'list'}; location.hash=''; pick(e.target.value); };
