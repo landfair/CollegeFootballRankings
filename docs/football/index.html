@@ -1784,6 +1784,32 @@ function renderTeam(team){
   let html='<p><button class="back" id="back">&larr; All teams</button></p>'+
     `<div class="thead"><h2>${logo(team,true)}${esc(team)}</h2>`+
     `<span class="sub">${esc(info.conference||'')}</span></div>`;
+  /* A team still alive in the playoff whose next game the feed has not named
+     yet shows no fixture at all, which reads exactly like a finished season.
+     On 20 December 2026 the feed had all four first-round results but only one
+     of the four quarterfinals, so six of the eight survivors looked done. The
+     bracket is knowable without the feed: the last CFP poll names the field,
+     and a team in it that has not lost since the regular season is still in.
+     Say so rather than leave a blank that means the opposite of the truth. */
+  {
+    const r=regEnd();
+    const cfpField=(()=>{
+      if(r==null) return null;
+      let best=null;
+      for(const p of (SEASON.polls||[]))
+        if(/CFP/i.test(p.poll)&&(!best||p.throughWeek>best.throughWeek)) best=p;
+      return best?new Set(best.ranks.map(x=>x.team)):null;
+    })();
+    if(cfpField&&cfpField.has(team)&&h>r&&!(RT&&RT.games&&RT.games.length)){
+      const lostAfter=SEASON.games.some(x=>x.week>r&&x.week<=h&&x.loser===team);
+      if(!lostAfter)
+        html+='<p class="status">'+esc(team)+' is still in the playoff. Its next '+
+          'game is not in the fixture file yet &mdash; the feed publishes a '+
+          'round once the bracket fills, and it runs behind the result that '+
+          'fills it.</p>';
+    }
+  }
+
   /* The record and the game list below both stop at the chosen week. On a
      finished season the page opens at selection week, so a team that played a
      bowl shows a record WITHOUT it and no game for it -- which reads as missing
