@@ -3,7 +3,7 @@
  "topDivision": "FBS",
  "combined": {
   "seasons": 13,
-  "buckets": 265,
+  "buckets": 267,
   "spans": [
    {
     "file": "season-2014.json",
@@ -80,8 +80,8 @@
    {
     "file": "season-2026.json",
     "from": 251,
-    "to": 265,
-    "games": 3777
+    "to": 267,
+    "games": 3803
    }
   ],
   "built": "2026-12-20"
@@ -222778,6 +222778,188 @@
    "away": "Tennessee Tech",
    "homePoints": 38,
    "awayPoints": 35
+  },
+  {
+   "week": 266,
+   "home": "Army",
+   "away": "Navy",
+   "homePoints": 27,
+   "awayPoints": 24
+  },
+  {
+   "week": 266,
+   "home": "Baldwin Wallace",
+   "away": "Wisconsin Platteville",
+   "homePoints": 35,
+   "awayPoints": 7
+  },
+  {
+   "week": 266,
+   "home": "Ferris State",
+   "away": "UNC Pembroke",
+   "homePoints": 42,
+   "awayPoints": 10
+  },
+  {
+   "week": 266,
+   "home": "Montana State",
+   "away": "Mercer",
+   "homePoints": 45,
+   "awayPoints": 3
+  },
+  {
+   "week": 266,
+   "home": "SUNY Cortland",
+   "away": "Endicott",
+   "homePoints": 38,
+   "awayPoints": 22
+  },
+  {
+   "week": 266,
+   "home": "Slippery Rock",
+   "away": "Harding",
+   "homePoints": 35,
+   "awayPoints": 42
+  },
+  {
+   "week": 266,
+   "home": "South Carolina State",
+   "away": "Prairie View A&M",
+   "homePoints": 34,
+   "awayPoints": 51
+  },
+  {
+   "week": 266,
+   "home": "South Dakota State",
+   "away": "Youngstown State",
+   "homePoints": 33,
+   "awayPoints": 23
+  },
+  {
+   "week": 266,
+   "home": "Stephen F. Austin",
+   "away": "Austin Peay",
+   "homePoints": 49,
+   "awayPoints": 25
+  },
+  {
+   "week": 266,
+   "home": "Tarleton State",
+   "away": "South Dakota",
+   "homePoints": 31,
+   "awayPoints": 38
+  },
+  {
+   "week": 266,
+   "home": "Wheaton (IL)",
+   "away": "Linfield",
+   "homePoints": 41,
+   "awayPoints": 7
+  },
+  {
+   "week": 266,
+   "home": "Wisconsin Whitewater",
+   "away": "Saint John's (MN)",
+   "homePoints": 31,
+   "awayPoints": 14
+  },
+  {
+   "week": 267,
+   "home": "Alabama",
+   "away": "Cincinnati",
+   "homePoints": 37,
+   "awayPoints": 27
+  },
+  {
+   "week": 267,
+   "home": "BYU",
+   "away": "Indiana",
+   "homePoints": 31,
+   "awayPoints": 21
+  },
+  {
+   "week": 267,
+   "home": "Ferris State",
+   "away": "Harding",
+   "homePoints": 34,
+   "awayPoints": 21
+  },
+  {
+   "week": 267,
+   "home": "Florida Atlantic",
+   "away": "UConn",
+   "homePoints": 17,
+   "awayPoints": 42
+  },
+  {
+   "week": 267,
+   "home": "Fresno State",
+   "away": "South Alabama",
+   "homePoints": 38,
+   "awayPoints": 7
+  },
+  {
+   "week": 267,
+   "home": "Miami",
+   "away": "Texas Tech",
+   "homePoints": 35,
+   "awayPoints": 33
+  },
+  {
+   "week": 267,
+   "home": "Montana State",
+   "away": "Stephen F. Austin",
+   "homePoints": 32,
+   "awayPoints": 20
+  },
+  {
+   "week": 267,
+   "home": "North Texas",
+   "away": "Buffalo",
+   "homePoints": 44,
+   "awayPoints": 35
+  },
+  {
+   "week": 267,
+   "home": "SUNY Cortland",
+   "away": "Baldwin Wallace",
+   "homePoints": 56,
+   "awayPoints": 28
+  },
+  {
+   "week": 267,
+   "home": "South Dakota State",
+   "away": "South Dakota",
+   "homePoints": 38,
+   "awayPoints": 14
+  },
+  {
+   "week": 267,
+   "home": "Tennessee",
+   "away": "Iowa",
+   "homePoints": 24,
+   "awayPoints": 25
+  },
+  {
+   "week": 267,
+   "home": "Texas",
+   "away": "Boise State",
+   "homePoints": 44,
+   "awayPoints": 18
+  },
+  {
+   "week": 267,
+   "home": "Tulsa",
+   "away": "Kennesaw State",
+   "homePoints": 29,
+   "awayPoints": 23
+  },
+  {
+   "week": 267,
+   "home": "Wisconsin Whitewater",
+   "away": "Wheaton (IL)",
+   "homePoints": 31,
+   "awayPoints": 0
   }
  ]
 }

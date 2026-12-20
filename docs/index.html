@@ -113,26 +113,44 @@ const DAY=864e5, STALE=25*DAY, today=Date.now();
 const freshness=async(s,src)=>{
   if(Array.isArray(s.dates)&&s.dates.length){
     const iso=s.dates[s.dates.length-1];
-    return {iso,live:(today-Date.parse(iso+'T12:00:00Z'))<STALE,
+    return {iso,dated:true,live:(today-Date.parse(iso+'T12:00:00Z'))<STALE,
             label:'Through '+fmt(iso),
             done:'Season complete \u2014 last game '+fmt(iso)};
   }
-  /* Football: ask the fixture list whether anything is left to play. */
+  /* Football. Two signals, because neither alone is enough.
+
+     The fixture list says what is left to play, and while it has entries the
+     season is plainly live. But the feed stops listing bowls once they are
+     close -- in December 2026 it went empty with the whole playoff still to
+     come -- so an empty list does NOT mean finished.
+
+     regularEnd is the second signal: the file records it once the postseason
+     is in there, and games past it are bowls and the playoff. A season whose
+     newest week is past regularEnd is in its postseason now, whatever the
+     fixture list says. Only a season with no fixtures AND nothing past the
+     regular season is reported as done. */
   const wk=(s.games||[]).reduce((m,g)=>g.week>m?g.week:m,0);
-  let live=false, iso=(s.fpi&&s.fpi.asOf)||null;
+  const re=Number.isFinite(s.regularEnd)?s.regularEnd:null;
+  const inPost=re!=null&&wk>re;
+  let fixtures=0, iso=(s.fpi&&s.fpi.asOf)||null;
   try{
     const r=await fetch(src.replace(/season-/,'upcoming-'),{cache:'no-cache'});
     if(r.ok){
       const u=await r.json(), rest=(u.upcoming||[])
         .map(g=>g.date).filter(Boolean)
         .filter(d=>Date.parse(d+'T12:00:00Z')>=today-DAY);
-      live=rest.length>0;
+      fixtures=rest.length;
       if(rest.length) iso=rest.sort()[0];
     }
-  }catch{/* no fixture file: fall through as finished */}
-  return {iso,live,
-          label:'Through week '+wk,
-          done:'Regular season complete \u2014 week '+wk};
+  }catch{/* no fixture file: lean on regularEnd alone */}
+  /* iso here is fpi.asOf or the next fixture -- a refresh stamp or a future
+     date, never "the last game played", because football games carry no dates.
+     Flagged so the ordering below does not let a stamp outrank a sport that
+     reports a real one. */
+  return {iso,dated:false,live:fixtures>0||inPost,
+          label:inPost?'Bowls and the playoff':'Through week '+wk,
+          done:re!=null?'Season complete \u2014 through the playoff'
+                       :'Regular season complete \u2014 week '+wk};
 };
 
 const fmt=iso=>new Date(iso+'T12:00:00Z')
@@ -146,7 +164,7 @@ await Promise.all(cards.map(async a=>{
     const f=await freshness(await r.json(),a.dataset.src);
     if(!f) throw 0;
     a.dataset.sort=f.live?'0':'1';
-    a.dataset.day=f.iso||'';
+    a.dataset.day=f.dated?(f.iso||''):'';
     a.querySelector('.tag').hidden=!f.live;
     a.querySelector('.when').textContent=f.live?f.label:f.done;
   }catch{
