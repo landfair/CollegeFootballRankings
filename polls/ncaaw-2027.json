@@ -1740,6 +1740,164 @@
      "points": 60
     }
    ]
+  },
+  {
+   "poll": "AP Top 25",
+   "week": 8,
+   "pollDate": "2026-12-21",
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "South Carolina",
+     "record": "15-0",
+     "points": 800,
+     "firstPlace": 32
+    },
+    {
+     "rank": 2,
+     "team": "Michigan",
+     "record": "11-0",
+     "points": 756
+    },
+    {
+     "rank": 3,
+     "team": "Texas",
+     "record": "15-0",
+     "points": 737
+    },
+    {
+     "rank": 4,
+     "team": "USC",
+     "record": "13-1",
+     "points": 710
+    },
+    {
+     "rank": 5,
+     "team": "Kentucky",
+     "record": "13-0",
+     "points": 655
+    },
+    {
+     "rank": 6,
+     "team": "LSU",
+     "record": "14-0",
+     "points": 652
+    },
+    {
+     "rank": 7,
+     "team": "Notre Dame",
+     "record": "11-2",
+     "points": 584
+    },
+    {
+     "rank": 8,
+     "team": "Iowa",
+     "record": "12-1",
+     "points": 569
+    },
+    {
+     "rank": 9,
+     "team": "Louisville",
+     "record": "15-2",
+     "points": 567
+    },
+    {
+     "rank": 10,
+     "team": "TCU",
+     "record": "14-1",
+     "points": 460
+    },
+    {
+     "rank": 11,
+     "team": "UConn",
+     "record": "9-5",
+     "points": 442
+    },
+    {
+     "rank": 12,
+     "team": "Minnesota",
+     "record": "14-0",
+     "points": 409
+    },
+    {
+     "rank": 13,
+     "team": "Vanderbilt",
+     "record": "11-2",
+     "points": 381
+    },
+    {
+     "rank": 14,
+     "team": "UCLA",
+     "record": "10-3",
+     "points": 370
+    },
+    {
+     "rank": 15,
+     "team": "Duke",
+     "record": "7-5",
+     "points": 346
+    },
+    {
+     "rank": 16,
+     "team": "Washington",
+     "record": "12-1",
+     "points": 314
+    },
+    {
+     "rank": 17,
+     "team": "Ohio State",
+     "record": "12-2",
+     "points": 281
+    },
+    {
+     "rank": 18,
+     "team": "Virginia Tech",
+     "record": "13-0",
+     "points": 260
+    },
+    {
+     "rank": 19,
+     "team": "Illinois",
+     "record": "12-0",
+     "points": 250
+    },
+    {
+     "rank": 20,
+     "team": "Maryland",
+     "record": "10-3",
+     "points": 211
+    },
+    {
+     "rank": 21,
+     "team": "Ole Miss",
+     "record": "11-1",
+     "points": 203
+    },
+    {
+     "rank": 22,
+     "team": "Oklahoma",
+     "record": "11-2",
+     "points": 127
+    },
+    {
+     "rank": 23,
+     "team": "West Virginia",
+     "record": "12-1",
+     "points": 114
+    },
+    {
+     "rank": 24,
+     "team": "Arizona State",
+     "record": "14-0",
+     "points": 79
+    },
+    {
+     "rank": 25,
+     "team": "Nebraska",
+     "record": "11-1",
+     "points": 67
+    }
+   ]
   }
  ]
 }
