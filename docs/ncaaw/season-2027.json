@@ -22657,6 +22657,114 @@
      "team": "Nebraska"
     }
    ]
+  },
+  {
+   "poll": "Coaches Poll",
+   "week": 8,
+   "pollDate": "2026-12-22",
+   "throughWeek": 51,
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "South Carolina"
+    },
+    {
+     "rank": 2,
+     "team": "Michigan"
+    },
+    {
+     "rank": 3,
+     "team": "Texas"
+    },
+    {
+     "rank": 4,
+     "team": "USC"
+    },
+    {
+     "rank": 5,
+     "team": "Kentucky"
+    },
+    {
+     "rank": 6,
+     "team": "LSU"
+    },
+    {
+     "rank": 7,
+     "team": "Louisville"
+    },
+    {
+     "rank": 8,
+     "team": "Notre Dame"
+    },
+    {
+     "rank": 9,
+     "team": "Iowa"
+    },
+    {
+     "rank": 10,
+     "team": "Minnesota"
+    },
+    {
+     "rank": 11,
+     "team": "TCU"
+    },
+    {
+     "rank": 12,
+     "team": "Vanderbilt"
+    },
+    {
+     "rank": 12,
+     "team": "UCLA"
+    },
+    {
+     "rank": 14,
+     "team": "UConn"
+    },
+    {
+     "rank": 15,
+     "team": "Washington"
+    },
+    {
+     "rank": 16,
+     "team": "Illinois"
+    },
+    {
+     "rank": 17,
+     "team": "Virginia Tech"
+    },
+    {
+     "rank": 18,
+     "team": "Duke"
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State"
+    },
+    {
+     "rank": 20,
+     "team": "Maryland"
+    },
+    {
+     "rank": 21,
+     "team": "West Virginia"
+    },
+    {
+     "rank": 22,
+     "team": "Oklahoma"
+    },
+    {
+     "rank": 23,
+     "team": "Nebraska"
+    },
+    {
+     "rank": 24,
+     "team": "Ole Miss"
+    },
+    {
+     "rank": 25,
+     "team": "Arizona State"
+    }
+   ]
   }
  ],
  "teamStats": {

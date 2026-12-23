@@ -1898,6 +1898,164 @@
      "points": 67
     }
    ]
+  },
+  {
+   "poll": "Coaches Poll",
+   "week": 8,
+   "pollDate": "2026-12-22",
+   "ranks": [
+    {
+     "rank": 1,
+     "team": "South Carolina",
+     "record": "15-0",
+     "points": 800,
+     "firstPlace": 32
+    },
+    {
+     "rank": 2,
+     "team": "Michigan",
+     "record": "12-0",
+     "points": 758
+    },
+    {
+     "rank": 3,
+     "team": "Texas",
+     "record": "15-0",
+     "points": 740
+    },
+    {
+     "rank": 4,
+     "team": "USC",
+     "record": "13-1",
+     "points": 702
+    },
+    {
+     "rank": 5,
+     "team": "Kentucky",
+     "record": "13-0",
+     "points": 658
+    },
+    {
+     "rank": 6,
+     "team": "LSU",
+     "record": "14-0",
+     "points": 655
+    },
+    {
+     "rank": 7,
+     "team": "Louisville",
+     "record": "15-2",
+     "points": 584
+    },
+    {
+     "rank": 8,
+     "team": "Notre Dame",
+     "record": "11-2",
+     "points": 547
+    },
+    {
+     "rank": 9,
+     "team": "Iowa",
+     "record": "12-1",
+     "points": 545
+    },
+    {
+     "rank": 10,
+     "team": "Minnesota",
+     "record": "14-0",
+     "points": 487
+    },
+    {
+     "rank": 11,
+     "team": "TCU",
+     "record": "14-1",
+     "points": 442
+    },
+    {
+     "rank": 12,
+     "team": "Vanderbilt",
+     "record": "12-2",
+     "points": 395
+    },
+    {
+     "rank": 12,
+     "team": "UCLA",
+     "record": "10-3",
+     "points": 395
+    },
+    {
+     "rank": 14,
+     "team": "UConn",
+     "record": "9-5",
+     "points": 380
+    },
+    {
+     "rank": 15,
+     "team": "Washington",
+     "record": "12-1",
+     "points": 343
+    },
+    {
+     "rank": 16,
+     "team": "Illinois",
+     "record": "12-0",
+     "points": 312
+    },
+    {
+     "rank": 17,
+     "team": "Virginia Tech",
+     "record": "14-0",
+     "points": 310
+    },
+    {
+     "rank": 18,
+     "team": "Duke",
+     "record": "7-5",
+     "points": 265
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State",
+     "record": "12-2",
+     "points": 243
+    },
+    {
+     "rank": 20,
+     "team": "Maryland",
+     "record": "10-3",
+     "points": 188
+    },
+    {
+     "rank": 21,
+     "team": "West Virginia",
+     "record": "12-1",
+     "points": 177
+    },
+    {
+     "rank": 22,
+     "team": "Oklahoma",
+     "record": "12-2",
+     "points": 151
+    },
+    {
+     "rank": 23,
+     "team": "Nebraska",
+     "record": "11-1",
+     "points": 106
+    },
+    {
+     "rank": 24,
+     "team": "Ole Miss",
+     "record": "11-2",
+     "points": 72
+    },
+    {
+     "rank": 25,
+     "team": "Arizona State",
+     "record": "15-0",
+     "points": 69
+    }
+   ]
   }
  ]
 }
